@@ -1,13 +1,18 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 
+from . import sandbox
+from .api.core import router as core_router
 from .web import router as web_router
 
-app = FastAPI(title="Relay", docs_url="/api/docs", openapi_url="/api/openapi.json")
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    sandbox.build_seed()
+    yield
 
 
-@app.get("/api/health")
-def health():
-    return {"ok": True}
-
-
+app = FastAPI(title="Relay", docs_url="/api/docs", openapi_url="/api/openapi.json", lifespan=lifespan)
+app.include_router(core_router)
 app.include_router(web_router)

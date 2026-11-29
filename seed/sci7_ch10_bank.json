@@ -6,7 +6,7 @@
     "prompt_hi": "Ek sawaal soch ke batao: agar kisi patte ke neeche vaseline laga do, toh us patte mein khana banega ya nahi? Kyun?",
     "concept_ids": ["sci7.ch10.c7", "sci7.ch10.c4"],
     "accept": ["nahi", "no", "chhed band", "stomata", "hawa", "air", "carbon dioxide", "co2"],
-    "credit_concepts": ["sci7.ch10.c4"]
+    "credit_concepts": ["sci7.ch10.c2"]
   },
   "concepts": {
     "sci7.ch10.c2": {

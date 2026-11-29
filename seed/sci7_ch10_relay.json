@@ -1,0 +1,1234 @@
+{
+ "note": "Authored for the Relay app: bank entries the starter bank does not cover (c1, c7-c10), keyless evidence rules, Run sample answers, and per-question homework rubrics. Same concept/question ids as sci7_ch10.json.",
+ "concepts": {
+  "sci7.ch10.c1": {
+   "label_en": "Sunlight and water",
+   "idea_units": [],
+   "call": {
+    "open_probe_hi": "Paudhe ko badhne ke liye kya kya chahiye?",
+    "hint_hi": "Ek cheez aasmaan se aati hai, ek hum gamle mein daalte hain.",
+    "choices_hi": [
+     "Dhoop aur paani",
+     "Sirf mitti"
+    ],
+    "correct_choice": 0,
+    "trap_hi": "Andhere kamre mein bhi paudha utna hi achha badhta hai na?",
+    "trap_correct_answer": "no"
+   },
+   "run": {
+    "r1": {
+     "type": "mcq",
+     "q": "What does a plant need to grow well? A) Sunlight and water  B) Only soil  C) Only darkness",
+     "options": [
+      "sunlight and water",
+      "only soil",
+      "only darkness"
+     ],
+     "answer": 0
+    },
+    "r2": {
+     "type": "short",
+     "q": "Name two things a plant needs to grow well.",
+     "keywords": [
+      "sunlight",
+      "sun",
+      "water"
+     ],
+     "min_hits": 2
+    },
+    "r3": {
+     "type": "explain",
+     "q": "A pot with water was kept in the dark. Why did it not grow well?",
+     "keywords": [
+      "no",
+      "sunlight",
+      "light",
+      "food",
+      "dark"
+     ],
+     "min_hits": 2
+    },
+    "r4": {
+     "type": "apply",
+     "q": "How would you test whether a plant needs sunlight?",
+     "keywords": [
+      "two",
+      "pot",
+      "sunlight",
+      "dark",
+      "water",
+      "compare"
+     ],
+     "min_hits": 3
+    }
+   },
+   "model_sentence_en": "Plants need sunlight and water to grow well.",
+   "story_hi": "Jaise tumhe khana aur paani dono chahiye, waise hi paudhe ko dhoop aur paani dono chahiye. Ek bhi kam ho toh woh murjha jaata hai."
+  },
+  "sci7.ch10.c7": {
+   "label_en": "Stomata let gases in and out",
+   "idea_units": [],
+   "call": {
+    "open_probe_hi": "Patte mein gas andar-bahar kahan se jaati hai?",
+    "hint_hi": "Patte par bahut chhote darwaze hote hain, microscope se dikhte hain.",
+    "choices_hi": [
+     "Chhote chhed, stomata se",
+     "Jadon se"
+    ],
+    "correct_choice": 0,
+    "trap_hi": "Patte mein koi chhed nahi hota, gas seedha jad se aati hai na?",
+    "trap_correct_answer": "no"
+   },
+   "run": {
+    "r1": {
+     "type": "mcq",
+     "q": "Gases enter a leaf through: A) Roots  B) Stomata  C) Flowers",
+     "options": [
+      "roots",
+      "stomata",
+      "flowers"
+     ],
+     "answer": 1
+    },
+    "r2": {
+     "type": "short",
+     "q": "What are the tiny pores on a leaf called?",
+     "keywords": [
+      "stomata"
+     ],
+     "min_hits": 1
+    },
+    "r3": {
+     "type": "explain",
+     "q": "What do stomata do during photosynthesis?",
+     "keywords": [
+      "stomata",
+      "carbon dioxide",
+      "oxygen",
+      "gas",
+      "in",
+      "out"
+     ],
+     "min_hits": 3
+    },
+    "r4": {
+     "type": "apply",
+     "q": "If the underside of a leaf is covered with vaseline, will it make food well? Why?",
+     "keywords": [
+      "no",
+      "stomata",
+      "closed",
+      "blocked",
+      "carbon dioxide"
+     ],
+     "min_hits": 3
+    }
+   },
+   "model_sentence_en": "Stomata are tiny pores that let carbon dioxide and oxygen in and out of the leaf.",
+   "story_hi": "Patte par chhoti chhoti khidkiyan hoti hain, unka naam stomata hai. Inhi se carbon dioxide andar aati hai aur oxygen bahar jaati hai."
+  },
+  "sci7.ch10.c8": {
+   "label_en": "Xylem carries water up",
+   "idea_units": [],
+   "call": {
+    "open_probe_hi": "Jad ka paani patton tak kaise pahunchta hai?",
+    "hint_hi": "Laal syahi wala paani tahni mein upar chadha tha, kis raaste se?",
+    "choices_hi": [
+     "Patli nali, xylem se",
+     "Hawa mein udkar"
+    ],
+    "correct_choice": 0,
+    "trap_hi": "Paani apne aap bina kisi nali ke upar chadh jaata hai na?",
+    "trap_correct_answer": "no"
+   },
+   "run": {
+    "r1": {
+     "type": "mcq",
+     "q": "Water goes up a plant through: A) Xylem  B) Stomata  C) Flowers",
+     "options": [
+      "xylem",
+      "stomata",
+      "flowers"
+     ],
+     "answer": 0
+    },
+    "r2": {
+     "type": "short",
+     "q": "Which tubes carry water from the roots to the leaves?",
+     "keywords": [
+      "xylem"
+     ],
+     "min_hits": 1
+    },
+    "r3": {
+     "type": "explain",
+     "q": "Why did the stem turn red when the twig stood in red ink water?",
+     "keywords": [
+      "water",
+      "red",
+      "xylem",
+      "up",
+      "tubes",
+      "carried"
+     ],
+     "min_hits": 3
+    },
+    "r4": {
+     "type": "apply",
+     "q": "What would happen to the leaves if the xylem was blocked?",
+     "keywords": [
+      "no",
+      "water",
+      "reach",
+      "dry",
+      "wilt",
+      "die"
+     ],
+     "min_hits": 2
+    }
+   },
+   "model_sentence_en": "Xylem carries water and minerals from the roots to all parts of the plant.",
+   "story_hi": "Ghar mein paani paip se chhat ki tanki tak jaata hai na? Paudhe ka paip xylem hai, jo jad se paani patton tak le jaata hai."
+  },
+  "sci7.ch10.c9": {
+   "label_en": "Phloem carries food",
+   "idea_units": [],
+   "call": {
+    "open_probe_hi": "Patton mein bana khana baaki paudhe tak kaise jaata hai?",
+    "hint_hi": "Paani xylem se jaata hai. Khane ki nali ka naam 'ph' se shuru hota hai.",
+    "choices_hi": [
+     "Phloem se",
+     "Mitti se"
+    ],
+    "correct_choice": 0,
+    "trap_hi": "Khana jis patte mein banta hai, bas wahin reh jaata hai na?",
+    "trap_correct_answer": "no"
+   },
+   "run": {
+    "r1": {
+     "type": "mcq",
+     "q": "Food travels from leaves through: A) Xylem  B) Phloem  C) Roots",
+     "options": [
+      "xylem",
+      "phloem",
+      "roots"
+     ],
+     "answer": 1
+    },
+    "r2": {
+     "type": "short",
+     "q": "Which tubes carry food from the leaves?",
+     "keywords": [
+      "phloem"
+     ],
+     "min_hits": 1
+    },
+    "r3": {
+     "type": "explain",
+     "q": "How does starch get into a potato?",
+     "keywords": [
+      "leaves",
+      "food",
+      "phloem",
+      "carried",
+      "stored"
+     ],
+     "min_hits": 3
+    },
+    "r4": {
+     "type": "apply",
+     "q": "Name a plant part that stores food, and say how the food reached it.",
+     "keywords": [
+      "potato",
+      "seed",
+      "root",
+      "phloem",
+      "leaves"
+     ],
+     "min_hits": 2
+    }
+   },
+   "model_sentence_en": "Phloem carries food made in the leaves to all parts of the plant.",
+   "story_hi": "Rasoi mein khana banta hai, phir sabki thali tak pahunchaya jaata hai. Patte ka khana phloem poore paudhe mein baant-ta hai, aloo tak bhi."
+  },
+  "sci7.ch10.c10": {
+   "label_en": "Plants respire too",
+   "idea_units": [],
+   "call": {
+    "open_probe_hi": "Kya paudhe bhi saans lete hain? Usse kya hota hai?",
+    "hint_hi": "Hum khana todkar urja lete hain. Paudha bhi glucose todta hai.",
+    "choices_hi": [
+     "Haan, glucose todkar urja lete hain",
+     "Nahi, kabhi nahi"
+    ],
+    "correct_choice": 0,
+    "trap_hi": "Paudhe sirf raat mein saans lete hain na?",
+    "trap_correct_answer": "no"
+   },
+   "run": {
+    "r1": {
+     "type": "mcq",
+     "q": "When plants respire they release: A) Carbon dioxide and energy  B) Only soil  C) Only starch",
+     "options": [
+      "carbon dioxide and energy",
+      "only soil",
+      "only starch"
+     ],
+     "answer": 0
+    },
+    "r2": {
+     "type": "short",
+     "q": "Which gas do plants take in to respire?",
+     "keywords": [
+      "oxygen"
+     ],
+     "min_hits": 1
+    },
+    "r3": {
+     "type": "explain",
+     "q": "What happens when a plant respires?",
+     "keywords": [
+      "glucose",
+      "oxygen",
+      "carbon dioxide",
+      "water",
+      "energy"
+     ],
+     "min_hits": 3
+    },
+    "r4": {
+     "type": "apply",
+     "q": "Why did lime water turn milky near the sprouting moong seeds?",
+     "keywords": [
+      "carbon dioxide",
+      "seeds",
+      "respire",
+      "released"
+     ],
+     "min_hits": 2
+    }
+   },
+   "model_sentence_en": "Plants respire: they use oxygen to break down glucose and release energy, carbon dioxide and water.",
+   "story_hi": "Jaise tum roti khaakar daudne ki taakat paate ho, paudha bhi glucose ko oxygen se todkar urja paata hai. Din ho ya raat."
+  }
+ },
+ "evidence": {
+  "sci7.ch10.c1": {
+   "core": [
+    [
+     "sunlight",
+     "sun",
+     "light",
+     "dhoop",
+     "dhup",
+     "suraj",
+     "roshni",
+     "धूप",
+     "सूरज",
+     "रोशनी"
+    ],
+    [
+     "water",
+     "paani",
+     "pani",
+     "पानी"
+    ]
+   ],
+   "full": [
+    [
+     "sunlight",
+     "sun",
+     "light",
+     "dhoop",
+     "dhup",
+     "suraj",
+     "roshni",
+     "धूप",
+     "सूरज",
+     "रोशनी"
+    ],
+    [
+     "water",
+     "paani",
+     "pani",
+     "पानी"
+    ],
+    [
+     "grow",
+     "badhne",
+     "badhta",
+     "chahiye",
+     "need"
+    ]
+   ],
+   "sentence": false
+  },
+  "sci7.ch10.c2": {
+   "core": [
+    [
+     "leaf",
+     "leaves",
+     "patta",
+     "patte",
+     "patton",
+     "patti",
+     "pattiyan",
+     "पत्ता",
+     "पत्ते",
+     "पत्तों",
+     "पत्ती"
+    ]
+   ],
+   "full": [
+    [
+     "leaf",
+     "leaves",
+     "patta",
+     "patte",
+     "patton",
+     "patti",
+     "pattiyan",
+     "पत्ता",
+     "पत्ते",
+     "पत्तों",
+     "पत्ती"
+    ],
+    [
+     "food",
+     "khana",
+     "khaana",
+     "bhojan",
+     "खाना",
+     "भोजन",
+     "banate",
+     "banata",
+     "make",
+     "makes",
+     "made"
+    ],
+    [
+     "starch",
+     "स्टार्च"
+    ]
+   ],
+   "sentence": false
+  },
+  "sci7.ch10.c3": {
+   "core": [
+    [
+     "chlorophyll",
+     "klorofil",
+     "क्लोरोफिल"
+    ]
+   ],
+   "full": [
+    [
+     "chlorophyll",
+     "klorofil",
+     "क्लोरोफिल"
+    ],
+    [
+     "food",
+     "khana",
+     "khaana",
+     "bhojan",
+     "खाना",
+     "भोजन",
+     "banate",
+     "banata",
+     "make",
+     "makes",
+     "made",
+     "zaroori",
+     "madad",
+     "need",
+     "needed",
+     "help",
+     "helps"
+    ]
+   ],
+   "sentence": true
+  },
+  "sci7.ch10.c4": {
+   "core": [
+    [
+     "carbon dioxide",
+     "co2",
+     "carbon",
+     "कार्बन डाइऑक्साइड",
+     "कार्बन"
+    ]
+   ],
+   "full": [
+    [
+     "carbon dioxide",
+     "co2",
+     "carbon",
+     "कार्बन डाइऑक्साइड",
+     "कार्बन"
+    ],
+    [
+     "air",
+     "hawa",
+     "हवा"
+    ],
+    [
+     "food",
+     "khana",
+     "khaana",
+     "bhojan",
+     "खाना",
+     "भोजन",
+     "banate",
+     "banata",
+     "make",
+     "makes",
+     "made",
+     "zaroori",
+     "banta",
+     "need",
+     "needed",
+     "bina"
+    ]
+   ],
+   "sentence": true
+  },
+  "sci7.ch10.c5": {
+   "core": [
+    [
+     "oxygen",
+     "aksijan",
+     "ऑक्सीजन"
+    ]
+   ],
+   "full": [
+    [
+     "oxygen",
+     "aksijan",
+     "ऑक्सीजन"
+    ],
+    [
+     "give",
+     "gives",
+     "release",
+     "released",
+     "bahar",
+     "nikalti",
+     "nikalta",
+     "chhodta",
+     "chhodte",
+     "out",
+     "बाहर"
+    ],
+    [
+     "sunlight",
+     "sun",
+     "light",
+     "dhoop",
+     "dhup",
+     "suraj",
+     "roshni",
+     "धूप",
+     "सूरज",
+     "रोशनी"
+    ]
+   ],
+   "sentence": true
+  },
+  "sci7.ch10.c6": {
+   "core": [
+    [
+     "glucose",
+     "shakkar",
+     "ग्लूकोज",
+     "photosynthesis",
+     "prakash sanshleshan",
+     "प्रकाश संश्लेषण"
+    ]
+   ],
+   "full": [
+    [
+     "carbon dioxide",
+     "co2",
+     "carbon",
+     "कार्बन डाइऑक्साइड",
+     "कार्बन"
+    ],
+    [
+     "water",
+     "paani",
+     "pani",
+     "पानी"
+    ],
+    [
+     "glucose",
+     "shakkar",
+     "ग्लूकोज"
+    ],
+    [
+     "oxygen",
+     "aksijan",
+     "ऑक्सीजन"
+    ],
+    [
+     "sunlight",
+     "sun",
+     "light",
+     "dhoop",
+     "dhup",
+     "suraj",
+     "roshni",
+     "धूप",
+     "सूरज",
+     "रोशनी",
+     "chlorophyll",
+     "klorofil",
+     "क्लोरोफिल"
+    ]
+   ],
+   "sentence": true
+  },
+  "sci7.ch10.c7": {
+   "core": [
+    [
+     "stomata",
+     "pores",
+     "chhed",
+     "chhid",
+     "रंध्र",
+     "छेद"
+    ]
+   ],
+   "full": [
+    [
+     "stomata",
+     "रंध्र"
+    ],
+    [
+     "gas",
+     "oxygen",
+     "carbon dioxide",
+     "co2"
+    ]
+   ],
+   "sentence": false
+  },
+  "sci7.ch10.c8": {
+   "core": [
+    [
+     "xylem",
+     "tube",
+     "tubes",
+     "nali",
+     "जाइलम",
+     "नली"
+    ]
+   ],
+   "full": [
+    [
+     "xylem",
+     "जाइलम"
+    ],
+    [
+     "water",
+     "paani",
+     "pani",
+     "पानी"
+    ],
+    [
+     "root",
+     "roots",
+     "jad",
+     "जड़",
+     "upar",
+     "up"
+    ]
+   ],
+   "sentence": false
+  },
+  "sci7.ch10.c9": {
+   "core": [
+    [
+     "phloem",
+     "flowem",
+     "फ्लोएम"
+    ]
+   ],
+   "full": [
+    [
+     "phloem",
+     "flowem",
+     "फ्लोएम"
+    ],
+    [
+     "food",
+     "khana",
+     "khaana",
+     "bhojan",
+     "खाना",
+     "भोजन",
+     "banate",
+     "banata",
+     "make",
+     "makes",
+     "made"
+    ],
+    [
+     "leaf",
+     "leaves",
+     "patta",
+     "patte",
+     "patton",
+     "patti",
+     "pattiyan",
+     "पत्ता",
+     "पत्ते",
+     "पत्तों",
+     "पत्ती"
+    ]
+   ],
+   "sentence": false
+  },
+  "sci7.ch10.c10": {
+   "core": [
+    [
+     "respiration",
+     "respire",
+     "respires",
+     "saans",
+     "breathe",
+     "energy",
+     "urja",
+     "सांस",
+     "श्वसन",
+     "ऊर्जा"
+    ]
+   ],
+   "full": [
+    [
+     "respiration",
+     "respire",
+     "saans",
+     "सांस"
+    ],
+    [
+     "energy",
+     "urja",
+     "ऊर्जा"
+    ],
+    [
+     "oxygen",
+     "aksijan",
+     "ऑक्सीजन",
+     "carbon dioxide",
+     "co2",
+     "carbon",
+     "कार्बन डाइऑक्साइड",
+     "कार्बन"
+    ]
+   ],
+   "sentence": false
+  }
+ },
+ "run_answers": {
+  "sci7.ch10.c1": [
+   "Sunlight and water.",
+   "It needs sunlight and water.",
+   "There was no sunlight in the dark, so it could not make food.",
+   "Keep two pots with water, one in sunlight and one in the dark, and compare."
+  ],
+  "sci7.ch10.c2": [
+   "B, in the leaves.",
+   "The leaf.",
+   "Leaves make food for the plant.",
+   "It was made in the leaves and carried by the phloem."
+  ],
+  "sci7.ch10.c3": [
+   "B, chlorophyll.",
+   "Chlorophyll.",
+   "Only the green parts had chlorophyll, so they made starch.",
+   "Yes, they have chlorophyll hidden under other colours."
+  ],
+  "sci7.ch10.c4": [
+   "B, carbon dioxide.",
+   "Carbon dioxide.",
+   "It made no starch because carbon dioxide is needed.",
+   "No, carbon dioxide is needed, so it cannot make starch."
+  ],
+  "sci7.ch10.c5": [
+   "A, oxygen.",
+   "Oxygen.",
+   "In sunlight the plant makes food and gives out oxygen.",
+   "We would not get food and oxygen."
+  ],
+  "sci7.ch10.c6": [
+   "A, glucose and oxygen.",
+   "Carbon dioxide and water.",
+   "Carbon dioxide and water, with sunlight and chlorophyll, give glucose and oxygen.",
+   "Plants give oxygen and animals give carbon dioxide, so there is a balance."
+  ],
+  "sci7.ch10.c7": [
+   "B, stomata.",
+   "Stomata.",
+   "Stomata let carbon dioxide in and oxygen out.",
+   "No, the stomata are blocked so carbon dioxide cannot enter."
+  ],
+  "sci7.ch10.c8": [
+   "A, xylem.",
+   "Xylem.",
+   "The xylem tubes carried the red water up.",
+   "Water would not reach them and they would dry."
+  ],
+  "sci7.ch10.c9": [
+   "B, phloem.",
+   "Phloem.",
+   "Food made in the leaves is carried by phloem and stored.",
+   "A potato stores food that came from the leaves through the phloem."
+  ],
+  "sci7.ch10.c10": [
+   "A, carbon dioxide and energy.",
+   "Oxygen.",
+   "Glucose and oxygen give carbon dioxide, water and energy.",
+   "The seeds respire and released carbon dioxide."
+  ]
+ },
+ "questions": {
+  "sci7.ch10.luol.q1": {
+   "prompt_en": "What does photosynthesis use, and what does it make?",
+   "useful_words": [
+    "carbon dioxide",
+    "water",
+    "glucose",
+    "oxygen"
+   ],
+   "idea_groups": [
+    [
+     "carbon dioxide",
+     "co2",
+     "carbon",
+     "कार्बन डाइऑक्साइड",
+     "कार्बन"
+    ],
+    [
+     "water",
+     "paani",
+     "pani",
+     "पानी"
+    ],
+    [
+     "glucose",
+     "shakkar",
+     "ग्लूकोज"
+    ],
+    [
+     "oxygen",
+     "aksijan",
+     "ऑक्सीजन"
+    ]
+   ],
+   "min_groups": 3,
+   "model_en": "Photosynthesis uses carbon dioxide and water and makes glucose and oxygen.",
+   "minutes": 12,
+   "ask_label": "Asked in small spoken parts",
+   "samples": {
+    "pooja": [
+     "It uses carbon dioxide and water and makes glucose and oxygen."
+    ],
+    "riya": [
+     "It uses carbon dioxide and water.",
+     "It uses carbon dioxide and water and makes glucose and oxygen."
+    ],
+    "aman": [
+     "Paani aur hawa.",
+     "Water."
+    ]
+   }
+  },
+  "sci7.ch10.luol.q2": {
+   "prompt_en": "Imagine every plant on Earth disappeared. What would we not get?",
+   "useful_words": [
+    "food",
+    "oxygen",
+    "breathe"
+   ],
+   "idea_groups": [
+    [
+     "food",
+     "khana",
+     "khaana",
+     "bhojan",
+     "खाना",
+     "khaana"
+    ],
+    [
+     "oxygen",
+     "aksijan",
+     "ऑक्सीजन",
+     "breathe",
+     "saans",
+     "सांस"
+    ]
+   ],
+   "min_groups": 2,
+   "model_en": "We will not get food or oxygen to breathe.",
+   "minutes": 8,
+   "ask_label": "Explain-back answer",
+   "samples": {
+    "pooja": [
+     "We will not get food and we will not get oxygen to breathe."
+    ],
+    "riya": [
+     "We will not get food.",
+     "We will not get oxygen to breathe!"
+    ],
+    "aman": [
+     "Khana nahi milega.",
+     "No food."
+    ]
+   }
+  },
+  "sci7.ch10.luol.q3": {
+   "prompt_en": "A potato has starch. Where was that food made, and how did it reach the potato?",
+   "useful_words": [
+    "leaves",
+    "phloem",
+    "carried"
+   ],
+   "idea_groups": [
+    [
+     "leaf",
+     "leaves",
+     "patta",
+     "patte",
+     "patton",
+     "patti",
+     "pattiyan",
+     "पत्ता",
+     "पत्ते",
+     "पत्तों",
+     "पत्ती"
+    ],
+    [
+     "phloem",
+     "flowem",
+     "carried",
+     "transport",
+     "transported"
+    ]
+   ],
+   "min_groups": 2,
+   "model_en": "The food is made in the leaves and carried to the potato by the phloem.",
+   "minutes": 8,
+   "ask_label": "Asked as spoken",
+   "samples": {
+    "pooja": [
+     "It was made in the leaves and carried by the phloem."
+    ],
+    "riya": [
+     "It was made in the leaves.",
+     "The phloem carried it from the leaves."
+    ],
+    "aman": [
+     "Patton mein bana.",
+     "In leaves."
+    ]
+   }
+  },
+  "sci7.ch10.luol.q4": {
+   "prompt_en": "Do broad, flat leaves help a plant make food better? Give a reason.",
+   "useful_words": [
+    "sunlight",
+    "more",
+    "food"
+   ],
+   "idea_groups": [
+    [
+     "sunlight",
+     "sun",
+     "light",
+     "dhoop",
+     "dhup",
+     "suraj",
+     "roshni",
+     "धूप",
+     "सूरज",
+     "रोशनी"
+    ]
+   ],
+   "min_groups": 1,
+   "model_en": "Broad, flat leaves catch more sunlight to make food.",
+   "minutes": 5,
+   "ask_label": "Asked as spoken",
+   "samples": {
+    "pooja": [
+     "Yes. Broad flat leaves catch more sunlight to make food."
+    ],
+    "riya": [
+     "Yes, broad leaves get more sunlight to make food."
+    ],
+    "aman": [
+     "Zyada dhoop milti hai.",
+     "More sunlight."
+    ]
+   }
+  },
+  "sci7.ch10.luol.q5": {
+   "prompt_en": "X is broken down using Y to give carbon dioxide, Z and energy. What are X, Y and Z?",
+   "useful_words": [
+    "glucose",
+    "oxygen",
+    "water"
+   ],
+   "idea_groups": [
+    [
+     "glucose",
+     "shakkar",
+     "ग्लूकोज"
+    ],
+    [
+     "oxygen",
+     "aksijan",
+     "ऑक्सीजन"
+    ],
+    [
+     "water",
+     "paani",
+     "pani",
+     "पानी"
+    ]
+   ],
+   "min_groups": 3,
+   "model_en": "X is glucose, Y is oxygen and Z is water.",
+   "minutes": 6,
+   "ask_label": "Asked as a riddle",
+   "samples": {
+    "pooja": [
+     "X is glucose, Y is oxygen and Z is water."
+    ],
+    "riya": [
+     "X is glucose and Y is oxygen.",
+     "Z is water."
+    ],
+    "aman": [
+     "Pata nahi.",
+     "Water."
+    ]
+   }
+  },
+  "sci7.ch10.luol.q6": {
+   "prompt_en": "Krishna keeps one plant in sunlight and one in a dark room. What is she testing, and which leaves will have starch?",
+   "useful_words": [
+    "sunlight",
+    "dark",
+    "starch"
+   ],
+   "idea_groups": [
+    [
+     "sunlight",
+     "sun",
+     "light",
+     "dhoop",
+     "dhup",
+     "suraj",
+     "roshni",
+     "धूप",
+     "सूरज",
+     "रोशनी",
+     "dark"
+    ],
+    [
+     "starch",
+     "food",
+     "blue"
+    ]
+   ],
+   "min_groups": 2,
+   "model_en": "She is testing if sunlight is needed. Only the leaves in sunlight will have starch.",
+   "minutes": 10,
+   "ask_label": "Relay describes the set-up first",
+   "samples": {
+    "pooja": [
+     "She is testing if sunlight is needed. The sunlight leaves have starch."
+    ],
+    "riya": [
+     "She is testing sunlight.",
+     "Only the plant in light has starch."
+    ],
+    "aman": [
+     "Dhoop wala paudha.",
+     "Sunlight."
+    ]
+   }
+  },
+  "sci7.ch10.luol.q7": {
+   "prompt_en": "Vani has four plants: sunlight with CO2, sunlight without CO2, dark with CO2, and dark without CO2. Which plant makes starch?",
+   "useful_words": [
+    "sunlight",
+    "carbon dioxide",
+    "only"
+   ],
+   "idea_groups": [
+    [
+     "plant a",
+     "only a",
+     "first",
+     "pehla",
+     "sunlight and carbon dioxide",
+     "sunlight with carbon dioxide",
+     "sunlight with co2",
+     "sunlight and co2"
+    ]
+   ],
+   "min_groups": 1,
+   "model_en": "Only the first plant, with sunlight and carbon dioxide, makes starch.",
+   "minutes": 10,
+   "ask_label": "Relay describes the set-up first",
+   "samples": {
+    "pooja": [
+     "Only the plant with sunlight and carbon dioxide makes starch."
+    ],
+    "riya": [
+     "The first plant makes starch."
+    ],
+    "aman": [
+     "Pehla wala.",
+     "The first plant."
+    ]
+   }
+  },
+  "sci7.ch10.luol.q8": {
+   "prompt_en": "Ananya puts a snail, a water plant, both, or nothing into test tubes of water with a carbon dioxide indicator. What is she finding out?",
+   "useful_words": [
+    "snail",
+    "plant",
+    "carbon dioxide"
+   ],
+   "idea_groups": [
+    [
+     "carbon dioxide",
+     "co2",
+     "carbon",
+     "कार्बन डाइऑक्साइड",
+     "कार्बन"
+    ],
+    [
+     "snail",
+     "animal",
+     "ghongha"
+    ],
+    [
+     "plant",
+     "paudha",
+     "uses",
+     "takes"
+    ]
+   ],
+   "min_groups": 2,
+   "model_en": "She is finding out that the snail gives out carbon dioxide and the plant uses it.",
+   "minutes": 10,
+   "ask_label": "Relay describes the set-up first",
+   "samples": {
+    "pooja": [
+     "She checks that the snail gives carbon dioxide and the plant uses it."
+    ],
+    "riya": [
+     "The snail gives carbon dioxide.",
+     "The plant takes the carbon dioxide."
+    ],
+    "aman": [
+     "Pata nahi.",
+     "Snail."
+    ]
+   }
+  },
+  "sci7.ch10.luol.q9": {
+   "prompt_en": "How would you test whether water moves up a plant faster in warm or cold conditions?",
+   "useful_words": [
+    "two glasses",
+    "red ink",
+    "warm",
+    "cold"
+   ],
+   "idea_groups": [
+    [
+     "two",
+     "do glass",
+     "2"
+    ],
+    [
+     "red",
+     "ink",
+     "laal"
+    ],
+    [
+     "warm",
+     "cold",
+     "hot",
+     "garam",
+     "thanda"
+    ]
+   ],
+   "min_groups": 2,
+   "model_en": "Keep two twigs in red ink water, one warm and one cold, and see which turns red faster.",
+   "minutes": 10,
+   "ask_label": "Explain-back answer",
+   "samples": {
+    "pooja": [
+     "Keep two twigs in red ink, one warm and one cold, and compare."
+    ],
+    "riya": [
+     "Use warm water and cold water.",
+     "Use red ink in two glasses, one warm and one cold."
+    ],
+    "aman": [
+     "Garam paani.",
+     "Warm water."
+    ]
+   }
+  },
+  "sci7.ch10.luol.q10": {
+   "prompt_en": "How do photosynthesis and respiration keep a balance in nature?",
+   "useful_words": [
+    "oxygen",
+    "carbon dioxide",
+    "balance"
+   ],
+   "idea_groups": [
+    [
+     "oxygen",
+     "aksijan",
+     "ऑक्सीजन"
+    ],
+    [
+     "carbon dioxide",
+     "co2",
+     "carbon",
+     "कार्बन डाइऑक्साइड",
+     "कार्बन"
+    ],
+    [
+     "balance",
+     "cycle",
+     "santulan"
+    ]
+   ],
+   "min_groups": 2,
+   "model_en": "Photosynthesis gives oxygen and uses carbon dioxide, and respiration does the opposite, so there is a balance.",
+   "minutes": 10,
+   "ask_label": "Explain-back answer",
+   "samples": {
+    "pooja": [
+     "Plants give oxygen and animals give carbon dioxide, so there is a balance."
+    ],
+    "riya": [
+     "Plants give oxygen.",
+     "Animals give carbon dioxide, so there is a balance."
+    ],
+    "aman": [
+     "Pata nahi.",
+     "Oxygen."
+    ]
+   }
+  }
+ }
+}
