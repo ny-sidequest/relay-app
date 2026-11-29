@@ -53,3 +53,40 @@ export interface ClassPage {
   needs_word: { name: string; reason: string; weak: string[] }[]
 }
 export interface Notice { id: number; kind: string; text: string; link: string | null; created_at: string; played_at: string | null }
+
+export interface StudentToday {
+  first_name: string; streak: number; student: { id: string; section_id: string }
+  week: { day: string; done: boolean; today: boolean }[]
+  science: { mode: 'waiting' | 'full' | 'run_only'; state: string; minutes: number; questions: number; paused: boolean; batons: number | null }
+}
+export interface Story { concept_id: string | null; text: string; example: string | null }
+export interface CallView {
+  turns: { prompt: string; answer: string; ack: string; phase: string }[]
+  prompt: { phase: string; text: string; choices: string[] | null }
+  done: boolean; pct: number; sample: string
+  concepts: { id: string; label: string; mark: 'yes' | 'half' | 'no' }[]
+}
+export interface HomeworkLeg {
+  index: number; total: number; bars: (string | null)[]; sample: string
+  item: {
+    ref: string; source: 'book' | 'teacher'; number: number | null; page: number | null; prompt_en: string
+    useful_words: string[]; tries: number; said: string[]; status: 'pending' | 'done'; story: Story | null
+    verdict: 'passed' | 'say_english' | 'story' | 'story_partial' | 'moved_on' | null
+    model_en: string; idea_ok: boolean; english_ok: boolean
+  }
+}
+export interface RunLeg {
+  question: { concept_id: string; kind: string; rung: number; number: number; type: string; q: string; options: string[] | null } | null
+  asked: number; max: number; batons: number; label: string | null; sample: string
+  last: { correct: boolean; answer: string; story: string | null; say_english: string | null; concept_id: string } | null
+}
+export interface RunResult {
+  batons: number; title: string; streak: number; percentile: number
+  revisit: { question: string; why: string } | null
+  track: { concept_id: string; label: string; kind: string; height: number; misses: number; weak: boolean }[]
+  guardian: { id: string; relation: string }
+}
+export interface Session {
+  first_name: string; section: string; mode: string; state: 'not_started' | 'leg1' | 'leg2' | 'leg3' | 'done'
+  day_id: number; paused: boolean; call: CallView | null; homework: HomeworkLeg | null; run: RunLeg | null; result: RunResult | null
+}

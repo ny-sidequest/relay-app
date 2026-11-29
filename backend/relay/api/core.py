@@ -4,7 +4,7 @@ from sqlmodel import select
 
 from .. import models as M
 from .. import sandbox
-from ..services import notify
+from ..services import demo, notify
 from ..providers import llm
 from ..world import CLOCKS, SCHOOL_NAME
 from .deps import sid
@@ -39,6 +39,18 @@ def sync(since: int = 0, me: str = Depends(sid)):
 @router.post("/demo/reset")
 def reset(me: str = Depends(sid)):
     sandbox.reset(me, "normal")
+    return {"ok": True}
+
+
+class TeachIn(BaseModel):
+    section: str = "7B"
+
+
+@router.post("/demo/teach")
+def teach(body: TeachIn, me: str = Depends(sid)):
+    """Shortcut for judges exploring as a child or parent first: Sharma ji's sample day."""
+    with sandbox.session(me, write=True) as s:
+        demo.teach(s, sandbox.curriculum(), "7A" if body.section == "7A" else "7B")
     return {"ok": True}
 
 
