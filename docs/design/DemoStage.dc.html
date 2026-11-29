@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Relay guided demo stage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Hind:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E2A3A}a:hover{color:#C4452F}
+</style>
+</helmet>
+<div style="min-height: 900px; box-sizing: border-box; background: #FAF4E4; font-family: 'Hind', sans-serif; color: #1E2A3A; display: flex; flex-direction: column">
+
+  <header style="border-bottom: 2px solid #1E2A3A; background: #FFFDF7">
+    <div style="max-width: 1360px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+      <div style="display: flex; align-items: baseline; gap: 12px">
+        <span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 28px">Relay</span>
+        <span style="font-size: 15px; color: #5B6472">What's taught in class, carried home.</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #1D7A55; border: 1.5px solid #1D7A55; border-radius: 4px; padding: 3px 8px">DEMO MODE · NO KEYS NEEDED</span>
+        <label style="display: flex; align-items: center; gap: 6px; font-size: 14px">Scenario
+          <select style="min-height: 36px; border: 1.5px solid #1E2A3A; border-radius: 6px; background: #FFFDF7; font-family: 'Hind', sans-serif; font-size: 14px; padding: 0 8px">
+            <option>Normal day</option><option>Teacher skipped a section</option><option>No homework today</option><option>Struggling student (Aman)</option><option>Parent didn't reply</option><option>Untaught question assigned</option>
+          </select>
+        </label>
+        <button onClick="{{ reset }}" style="min-height: 36px; padding: 0 12px; border: 1.5px solid #1E2A3A; border-radius: 6px; background: #FFFDF7; font-family: 'Hind', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">Reset</button>
+      </div>
+    </div>
+    <div style="max-width: 1360px; margin: 0 auto; padding: 0 24px 12px; display: flex; flex-wrap: wrap; gap: 6px">
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="9">
+        <button onClick="{{ s.go }}" style="{{ s.style }}">{{ s.label }}</button>
+      </sc-for>
+    </div>
+  </header>
+
+  <main style="flex: 1; max-width: 1360px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; justify-content: center">
+      <sc-for list="{{ phones }}" as="p" hint-placeholder-count="3">
+        <section style="{{ p.frame }}">
+          <div style="display: flex; justify-content: space-between; align-items: center">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 1px">{{ p.role }}</span>
+            <span style="font-size: 12px; color: #5B6472">{{ p.where }}</span>
+          </div>
+          <div style="{{ p.screen }}">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5B6472">{{ p.time }}</div>
+            <div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15">{{ p.title }}</div>
+            <div style="font-size: 15px; line-height: 1.45; color: #3E4756">{{ p.body }}</div>
+            <div style="{{ p.chip }}">{{ p.status }}</div>
+          </div>
+        </section>
+      </sc-for>
+    </div>
+
+    <section style="background: #1E2A3A; color: #FFFDF7; border-radius: 16px; padding: 18px 22px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between">
+      <div style="flex: 999 1 520px; min-width: 0">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #F6D58A; letter-spacing: 1px">{{ kicker }}</div>
+        <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2; margin-top: 2px">{{ headline }}</div>
+        <div style="font-size: 16px; line-height: 1.5; color: #D9DEE6; margin-top: 4px">{{ narration }}</div>
+      </div>
+      <div style="flex: 1 1 320px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end">
+        <button onClick="{{ back }}" style="min-height: 48px; padding: 0 16px; border: 2px solid #FFFDF7; border-radius: 10px; background: transparent; color: #FFFDF7; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 16px; cursor: pointer">← Back</button>
+        <button style="min-height: 48px; padding: 0 16px; border: 2px solid #FFFDF7; border-radius: 10px; background: transparent; color: #FFFDF7; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 16px; cursor: pointer">Try it yourself</button>
+        <button onClick="{{ next }}" style="min-height: 48px; padding: 0 20px; border: 2px solid #FFC93C; border-radius: 10px; background: #FFC93C; color: #1E2A3A; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 16px; cursor: pointer">{{ nextLabel }}</button>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { i: 0 }; }
+  renderVals() {
+    const i = this.state.i;
+    const scenes = [
+      ['Problem', '—', 'all', 'Two kids. Same class, same teacher, same book.', 'One goes home to a parent who asks "aaj kya padha?" The other goes home to parents who never studied. Relay is that parent.'],
+      ['2:00 PM', 'Teacher', 'teacher', 'Sharma ji logs 7B by voice', 'A WhatsApp nudge opens her task. She speaks for 20 seconds. Relay maps it to Ch 10 sections, pages and demos, and checks it continues from yesterday.'],
+      ['2:03 PM', 'Teacher', 'teacher', 'She approves tonight\'s homework', 'Relay suggests book questions only from topics already taught. She ticks two, adds one by voice, and sends.'],
+      ['4:00 PM', 'Parent', 'parent', 'Papa hears it as a voice note', 'No reading, no reply needed: "Riya ko aaj 45 minute phone chahiye, jab bhi free hon de dijiye."'],
+      ['Phone free', 'Student', 'student', 'Riya taps Start Science homework', 'Leg 1 is a baat-cheet in her own language. Relay checks what she says against what Sharma ji taught today and finds the gap: oxygen.'],
+      ['Same sitting', 'Student', 'student', 'Leg 2 and 3, in English', 'Ma\'am\'s homework, answered by voice in English. A wrong answer gets a short story using the teacher\'s own example. Then a Relay Run that climbs or steps down with her answers.'],
+      ['9:00 PM', 'Parent', 'parent', 'Papa gets the day-end summary', '"Homework pura, oxygen khud sahi kiya, English mein jawab diya. Shabaash boliye!" The parent knows, without reading a word.'],
+      ['Next day 8 AM', 'Teacher', 'teacher', 'Sharma ji sees the whole class', '26/30 finished. 18 missed the oxygen step. Suggested: a 5-minute re-teach before 10.2.4.'],
+      ['Recap', '—', 'all', 'Everyone carries their leg of the relay', 'Teacher logs. Parent knows. Child practises what she missed. 6.37 crore children study in Classes 6–8.']
+    ];
+    const sc = scenes[i];
+    const steps = scenes.map((s, k) => ({
+      label: s[0],
+      go: () => this.setState({ i: k }),
+      style: "min-height: 34px; padding: 0 12px; border-radius: 17px; cursor: pointer; font-family: 'Hind', sans-serif; font-size: 13px; font-weight: 600; " + (k === i ? 'background: #C4452F; color: #FFFDF7; border: 2px solid #C4452F;' : k < i ? 'background: #FFFDF7; color: #1D7A55; border: 1.5px solid #1D7A55;' : 'background: #FFFDF7; color: #5B6472; border: 1.5px solid #CFC3A6;')
+    }));
+    const pick = (arr) => { let out = arr[0]; arr.forEach(a => { if (i >= a[0]) out = a; }); return out; };
+    const teacher = pick([[0, '1:59 PM', 'WhatsApp: 2 classes to log', 'Tap the link to open your task list.', 'WAITING'], [1, '2:00 PM', 'Step 1 · Log 7B', '"Aaj air wala part, page 143 se 146…" → 10.2.2, 10.2.3 · continues', 'LOGGING'], [2, '2:03 PM', 'Step 2 · Homework', 'Q4 + Q2 from the book, plus her own question · ~33 min', 'APPROVED'], [3, '2:04 PM', 'Sent to 30 families', 'Report arrives tomorrow at 8 AM.', 'DONE'], [7, '8:00 AM', 'Report · 7B', '26/30 finished · 18 missed oxygen · re-teach suggested', 'REPORT']]);
+    const student = pick([[0, '—', 'Science homework ready', 'Starts whenever the phone is free.', 'WAITING'], [4, 'Leg 1 of 3', 'Baat-cheet', 'Leaves ✓ · CO₂ ✓ · Sunlight ✓ · Oxygen ? → understood 64%', 'TALKING'], [5, 'Legs 2–3', 'Homework + Relay Run', 'Answers in English. Story fixed the oxygen gap. 6-day streak.', 'RUNNING'], [6, 'Done', 'All done for today', 'Kal Relay poochega: oxygen kahan se aati hai?', 'DONE']]);
+    const parent = pick([[0, '—', 'Nothing yet', 'Relay only speaks when there is homework news.', 'QUIET'], [3, '4:00 PM', 'Voice note · 0:14', '"45 minute phone chahiye, jab bhi free hon"', 'HEARD'], [4, 'Evening', 'Phone handed to Riya', 'No reply or schedule needed.', 'IN USE'], [6, '9:00 PM', 'Day-end summary · 0:26', '"Homework pura… shabaash boliye!"', 'HEARD']]);
+    const mk = (role, key, where, d, accent) => {
+      const active = sc[2] === key || sc[2] === 'all';
+      return {
+        role, where, time: d[1], title: d[2], body: d[3], status: d[4],
+        frame: 'width: 300px; display: flex; flex-direction: column; gap: 8px; transition: opacity .2s; ' + (active ? 'opacity: 1;' : 'opacity: .45;'),
+        screen: 'height: 520px; box-sizing: border-box; padding: 22px 20px; border-radius: 34px; display: flex; flex-direction: column; gap: 10px; background: ' + accent + '; ' + (active ? 'border: 3px solid #1E2A3A; box-shadow: 7px 7px 0 #1E2A3A;' : 'border: 2px solid #CFC3A6;'),
+        chip: "margin-top: auto; align-self: flex-start; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; border: 2px solid #1E2A3A; background: #FFFDF7"
+      };
+    };
+    return {
+      steps,
+      phones: [
+        mk('TEACHER', 'teacher', 'Sharma ji · portal', teacher, '#FFFDF7'),
+        mk('STUDENT', 'student', 'Riya · 7B', student, '#FFF6DD'),
+        mk('PARENT', 'parent', 'Papa · WhatsApp', parent, '#EFE7DA')
+      ],
+      kicker: 'SCENE ' + i + ' OF 8 · ' + sc[0].toUpperCase() + (sc[1] !== '—' ? ' · ' + sc[1].toUpperCase() : ''),
+      headline: sc[3],
+      narration: sc[4],
+      next: () => this.setState({ i: Math.min(8, i + 1) }),
+      back: () => this.setState({ i: Math.max(0, i - 1) }),
+      reset: () => this.setState({ i: 0 }),
+      nextLabel: i === 8 ? 'Done' : 'Next →'
+    };
+  }
+}
+</script>
+</body>
+</html>

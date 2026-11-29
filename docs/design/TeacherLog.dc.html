@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Teacher step 1 teaching log</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Hind:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E2A3A;text-decoration:none}a:hover{color:#C4452F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FAF4E4; font-family: 'Hind', sans-serif; color: #1E2A3A; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="padding: 16px 20px 12px; border-bottom: 2px solid #1E2A3A; background: #FFFDF7; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <a href="Main.dc.html" style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 15px; min-height: 32px; display: flex; align-items: center">← Today</a>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5B6472">STEP 1 OF 2</span>
+    </div>
+    <h1 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.1">7B · Science · Teaching log</h1>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+      <div style="height: 6px; border-radius: 3px; background: #C4452F"></div>
+      <div style="height: 6px; border-radius: 3px; background: #E6DCC4"></div>
+    </div>
+  </header>
+
+  <main style="flex: 1; overflow: hidden; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px">
+
+    <div style="background: #1E2A3A; color: #FFFDF7; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #F6D58A; letter-spacing: 1px">RELAY ASKS</div>
+      <div style="font-size: 16px; line-height: 1.4">Kal aap <b>10.2.1 Leaves</b> (p. 143) tak the. Aaj 7B mein kya padhaya?</div>
+    </div>
+
+    <sc-if value="{{ notHeard }}" hint-placeholder-val="{{ false }}">
+      <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px">
+        <button onClick="{{ hear }}" aria-label="Speak what you taught" style="width: 120px; height: 120px; border-radius: 60px; border: 3px solid #1E2A3A; background: #C4452F; color: #FFFDF7; box-shadow: 5px 5px 0 #1E2A3A; cursor: pointer; display: flex; align-items: center; justify-content: center">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+        </button>
+        <div style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 17px">Tap and speak · Hindi, English, mixed</div>
+        <div style="font-size: 14px; color: #5B6472; text-align: center; max-width: 280px">Chapter, pages, what you showed, your examples. 20 seconds is enough.</div>
+        <button onClick="{{ hear }}" style="min-height: 44px; padding: 0 18px; border: 2px solid #1E2A3A; border-radius: 8px; background: #FFFDF7; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 15px; color: #1E2A3A; cursor: pointer">Use sample answer</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ heard }}" hint-placeholder-val="{{ true }}">
+      <div style="background: #FFFDF7; border: 1.5px dashed #CFC3A6; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.45; color: #3E4756; font-style: italic">"Aaj 7B mein air wala part karaya, page 143 se 146. Caustic soda wala experiment dikhaya aur oxygen wala bhi. Equation board pe likhwaya. Maine bola patta ek rasoi hai."</div>
+
+      <div style="background: #FFFDF7; border: 2px solid #1E2A3A; border-radius: 12px; box-shadow: 4px 4px 0 #1E2A3A; overflow: hidden">
+        <div style="padding: 8px 14px; background: #F3EBD6; border-bottom: 1.5px solid #CFC3A6; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1px; color: #5B6472">RELAY UNDERSTOOD · CH 10</div>
+        <div style="padding: 10px 14px; display: flex; flex-direction: column; gap: 9px; font-size: 14px; line-height: 1.35">
+          <div>
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5B6472">TAUGHT</div>
+            <div><b>10.2.2</b> Role of air in making food · pp 143–145</div>
+            <div><b>10.2.3</b> Photosynthesis: in a nutshell · p 146</div>
+          </div>
+          <div style="border-top: 1px solid #E6DCC4; padding-top: 8px">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5B6472">SHOWN IN CLASS</div>
+            <div>Activity 10.4 · caustic soda bottle (demo)</div>
+            <div>Activity 10.5 · oxygen bubbles</div>
+          </div>
+          <div style="border-top: 1px solid #E6DCC4; padding-top: 8px">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5B6472">YOUR EXAMPLE</div>
+            <div>"Patta ek rasoi hai"</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 14px">
+          <span style="border: 2px solid #1D7A55; color: #1D7A55; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 11px; padding: 2px 6px; border-radius: 4px; transform: rotate(-4deg)">CONTINUES</span>
+          <span>Picks up right after 10.2.1</span>
+        </div>
+        <div style="display: flex; gap: 8px">
+          <sc-for list="{{ modes }}" as="m" hint-placeholder-count="3">
+            <button onClick="{{ m.pick }}" style="{{ m.style }}">{{ m.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="margin-top: auto; display: flex; gap: 10px">
+        <button onClick="{{ reset }}" style="min-height: 48px; padding: 0 14px; border: 2px solid #1E2A3A; border-radius: 8px; background: #FFFDF7; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 15px; color: #1E2A3A; cursor: pointer">Change by voice</button>
+        <a href="TeacherHomework.dc.html" style="flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center; background: #1E2A3A; color: #FFFDF7; border-radius: 8px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px">Sahi hai → Homework</a>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { heard: false, mode: 'continues' }; }
+  renderVals() {
+    const base = "flex: 1; min-height: 40px; border-radius: 8px; font-family: 'Hind', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; ";
+    const modes = [
+      { id: 'continues', label: 'Continues' },
+      { id: 'revision', label: 'Revision' },
+      { id: 'gap', label: 'Skipped some' }
+    ].map(m => ({
+      ...m,
+      pick: () => this.setState({ mode: m.id }),
+      style: base + (this.state.mode === m.id
+        ? 'background: #1E2A3A; color: #FFFDF7; border: 2px solid #1E2A3A;'
+        : 'background: #FFFDF7; color: #1E2A3A; border: 1.5px solid #CFC3A6;')
+    }));
+    return {
+      heard: this.state.heard,
+      notHeard: !this.state.heard,
+      hear: () => this.setState({ heard: true }),
+      reset: () => this.setState({ heard: false }),
+      modes
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Teacher next-day report</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Hind:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E2A3A;text-decoration:none}a:hover{color:#C4452F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FAF4E4; font-family: 'Hind', sans-serif; color: #1E2A3A; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="padding: 16px 20px 12px; border-bottom: 2px solid #1E2A3A; background: #FFFDF7; display: flex; flex-direction: column; gap: 4px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <a href="Main.dc.html" style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 15px; min-height: 32px; display: flex; align-items: center">← Today</a>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5B6472">TUE 1 DEC · 8:00 AM</span>
+    </div>
+    <h1 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.1">7B · Homework report</h1>
+    <div style="font-size: 14px; color: #5B6472">Ch 10 · 10.2.2 and 10.2.3 · set Mon 30 Nov</div>
+  </header>
+
+  <main style="flex: 1; overflow: hidden; padding: 14px 20px; display: flex; flex-direction: column; gap: 12px">
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <div style="background: #FFFDF7; border: 1.5px solid #CFC3A6; border-radius: 10px; padding: 8px 10px">
+        <div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 24px; line-height: 1.1">26<span style="font-size: 14px; color: #5B6472">/30</span></div>
+        <div style="font-size: 12px; color: #5B6472">finished</div>
+      </div>
+      <div style="background: #FFFDF7; border: 1.5px solid #CFC3A6; border-radius: 10px; padding: 8px 10px">
+        <div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 24px; line-height: 1.1">71%</div>
+        <div style="font-size: 12px; color: #5B6472">average</div>
+      </div>
+      <div style="background: #FFFDF7; border: 1.5px solid #CFC3A6; border-radius: 10px; padding: 8px 10px">
+        <div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 24px; line-height: 1.1">22</div>
+        <div style="font-size: 12px; color: #5B6472">on a streak</div>
+      </div>
+    </div>
+
+    <div style="background: #FFFDF7; border: 2px solid #1E2A3A; border-radius: 12px; box-shadow: 4px 4px 0 #C4452F; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1px; color: #B23A26; font-weight: 600">SUGGESTED NEXT STEP</div>
+      <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.25">5-minute re-teach: oxygen is released</div>
+      <div style="font-size: 14px; line-height: 1.4; color: #3E4756">18 of 30 left out oxygen when explaining photosynthesis. Try your "rasoi" example: the leaf's kitchen gives out oxygen like smoke.</div>
+      <div style="display: flex; gap: 8px">
+        <button style="flex: 1; min-height: 44px; border: 0; border-radius: 8px; background: #1E2A3A; color: #FFFDF7; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer">Add to today</button>
+        <button style="flex: 1; min-height: 44px; border: 2px solid #1E2A3A; border-radius: 8px; background: #FFFDF7; color: #1E2A3A; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 15px; cursor: pointer">Move on to 10.2.4</button>
+      </div>
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: 7px">
+      <h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-size: 17px; font-weight: 700">Who understood what</h2>
+      <sc-for list="{{ bars }}" as="b" hint-placeholder-count="5">
+        <div style="display: flex; flex-direction: column; gap: 3px">
+          <div style="display: flex; justify-content: space-between; font-size: 13px"><span>{{ b.label }}</span><b>{{ b.n }}/30</b></div>
+          <div style="height: 8px; background: #E6DCC4; border-radius: 4px; overflow: hidden"><div style="{{ b.fill }}"></div></div>
+        </div>
+      </sc-for>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 6px">
+      <h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-size: 17px; font-weight: 700">Didn't finish (4)</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px">
+        <span style="padding: 4px 10px; border: 1.5px solid #CFC3A6; border-radius: 14px; font-size: 13px; background: #FFFDF7">Aman</span>
+        <span style="padding: 4px 10px; border: 1.5px solid #CFC3A6; border-radius: 14px; font-size: 13px; background: #FFFDF7">Ravi</span>
+        <span style="padding: 4px 10px; border: 1.5px solid #CFC3A6; border-radius: 14px; font-size: 13px; background: #FFFDF7">Sana</span>
+        <span style="padding: 4px 10px; border: 1.5px solid #CFC3A6; border-radius: 14px; font-size: 13px; background: #FFFDF7">Imran</span>
+      </div>
+      <div style="font-size: 12px; color: #5B6472">Parents already got a reminder voice note at 8:30 PM.</div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rows = [
+      ['Leaves make the food', 27],
+      ['Chlorophyll is needed', 24],
+      ['CO₂ comes from the air', 19],
+      ['Word equation', 16],
+      ['Oxygen is released', 12]
+    ];
+    const bars = rows.map(([label, n]) => {
+      const pct = Math.round(n / 30 * 100);
+      const col = n >= 22 ? '#1D7A55' : n >= 15 ? '#C88A1E' : '#C4452F';
+      return { label, n, fill: 'height: 100%; width: ' + pct + '%; background: ' + col + '; border-radius: 4px' };
+    });
+    return { bars };
+  }
+}
+</script>
+</body>
+</html>

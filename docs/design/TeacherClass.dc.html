@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Teacher class 7B page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Hind:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E2A3A;text-decoration:none}a:hover{color:#C4452F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FAF4E4; font-family: 'Hind', sans-serif; color: #1E2A3A; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="padding: 16px 20px 12px; border-bottom: 2px solid #1E2A3A; background: #FFFDF7; display: flex; flex-direction: column; gap: 4px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <a href="Main.dc.html" style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 15px; min-height: 32px; display: flex; align-items: center">← Today</a>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5B6472">30 STUDENTS</span>
+    </div>
+    <h1 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.1">Class 7B · Science</h1>
+    <div style="font-size: 14px; color: #5B6472">Ch 10 · Life Processes in Plants · pp 137–152</div>
+    <div style="margin-top: 6px; height: 6px; background: repeating-linear-gradient(90deg, #C4452F 0 18px, transparent 18px 26px); opacity: .85"></div>
+  </header>
+
+  <main style="flex: 1; overflow: hidden; padding: 14px 20px; display: flex; flex-direction: column; gap: 12px">
+    <section style="background: #FFFDF7; border: 2px solid #1E2A3A; border-radius: 12px; overflow: hidden">
+      <div style="padding: 8px 14px; background: #F3EBD6; border-bottom: 1.5px solid #CFC3A6; display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1px; color: #5B6472"><span>CHAPTER MAP</span><span>4 OF 8 DONE</span></div>
+      <sc-for list="{{ map }}" as="s" hint-placeholder-count="8">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 5px 14px; border-bottom: 1px solid #EFE6D0; font-size: 13.5px">
+          <span style="{{ s.dot }}" aria-hidden="true"></span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; width: 44px; color: #5B6472">{{ s.num }}</span>
+          <span style="flex: 1">{{ s.title }}</span>
+          <span style="{{ s.whenStyle }}">{{ s.when }}</span>
+        </div>
+      </sc-for>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 6px">
+      <h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-size: 17px; font-weight: 700">Last 5 school days</h2>
+      <sc-for list="{{ log }}" as="d" hint-placeholder-count="5">
+        <div style="display: flex; gap: 10px; align-items: center; font-size: 13px; padding: 4px 0; border-bottom: 1px dashed #CFC3A6">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; width: 46px; color: #5B6472">{{ d.day }}</span>
+          <span style="flex: 1">{{ d.what }}</span>
+          <span style="{{ d.tagStyle }}">{{ d.tag }}</span>
+          <span style="width: 40px; text-align: right; font-weight: 600">{{ d.done }}</span>
+        </div>
+      </sc-for>
+    </section>
+
+    <section style="background: #FFFDF7; border: 1.5px solid #CFC3A6; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
+      <h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-size: 16px; font-weight: 700">Needs a word today</h2>
+      <div style="font-size: 13.5px; line-height: 1.45"><b>Aman</b> · missed homework 3 of 5 days · weak on oxygen, CO₂</div>
+      <div style="font-size: 13.5px; line-height: 1.45"><b>Sana</b> · streak broke Monday · weak on chlorophyll</div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sec = [
+      ['10.1', 'How do plants grow?', 'Tue 24', 'done'],
+      ['10.2.1', 'Leaves: food factories', 'Wed–Sat', 'done'],
+      ['10.2.2', 'Role of air', 'Mon 30', 'done'],
+      ['10.2.3', 'Photosynthesis', 'Mon 30', 'done'],
+      ['10.2.4', 'Gas exchange (stomata)', 'Next', 'next'],
+      ['10.3.1', 'Water and minerals', '', 'todo'],
+      ['10.3.2', 'Transport of food', '', 'todo'],
+      ['10.4', 'Do plants respire?', '', 'todo']
+    ];
+    const map = sec.map(([num, title, when, st]) => ({
+      num, title, when,
+      dot: 'flex: none; width: 12px; height: 12px; border-radius: 6px; ' + (st === 'done' ? 'background: #1D7A55;' : st === 'next' ? 'background: #FFFDF7; border: 2.5px solid #C4452F; box-sizing: border-box;' : 'background: #E6DCC4;'),
+      whenStyle: 'font-size: 12px; font-weight: 600; ' + (st === 'next' ? 'color: #B23A26;' : 'color: #5B6472;')
+    }));
+    const days = [
+      ['TUE 24', '10.1 · grow test', 'CONTINUES', '28/30'],
+      ['WED 25', '10.2.1 · starch test', 'CONTINUES', '27/30'],
+      ['THU 26', '10.2.1 · again', 'REVISION', '25/30'],
+      ['SAT 28', '10.2.1 · Activity 10.3', 'CONTINUES', '27/30'],
+      ['MON 30', '10.2.2–10.2.3', 'CONTINUES', '26/30']
+    ];
+    const log = days.map(([day, what, tag, done]) => ({
+      day, what, tag, done,
+      tagStyle: "font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px; " + (tag === 'REVISION' ? 'color: #8A5A12; border: 1.5px solid #C88A1E;' : 'color: #1D7A55; border: 1.5px solid #1D7A55;')
+    }));
+    return { map, log };
+  }
+}
+</script>
+</body>
+</html>

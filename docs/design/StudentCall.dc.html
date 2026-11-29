@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Student aaj kya padha call</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Hind:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E2A3A;text-decoration:none}a:hover{color:#1E2A3A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #3DA5F4; font-family: 'Hind', sans-serif; color: #1E2A3A; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="padding: 18px 20px 10px; display: flex; justify-content: space-between; align-items: center">
+    <a href="StudentHome.dc.html" style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px; background: #FFFFFF; border: 2.5px solid #1E2A3A; border-radius: 14px; padding: 4px 12px; min-height: 32px; display: flex; align-items: center">Pause</a>
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; background: #FFC93C; border: 2.5px solid #1E2A3A; border-radius: 10px; padding: 3px 8px">SCIENCE · LEG 1 OF 3 · BAAT-CHEET</span>
+  </header>
+
+  <main style="flex: 1; overflow: hidden; padding: 6px 20px 20px; display: flex; flex-direction: column; gap: 14px">
+
+    <div style="display: flex; gap: 10px; align-items: flex-end">
+      <span style="flex: none; width: 48px; height: 48px; border-radius: 24px; background: #FFC93C; border: 3px solid #1E2A3A; display: flex; align-items: center; justify-content: center; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 22px">R</span>
+      <div style="background: #FFFFFF; border: 3px solid #1E2A3A; border-radius: 18px 18px 18px 4px; padding: 10px 14px; box-shadow: 4px 4px 0 #1E2A3A; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.25">Namaste Riya! Aaj science mein kya padha?</div>
+    </div>
+
+    <sc-if value="{{ notHeard }}" hint-placeholder-val="{{ false }}">
+      <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px">
+        <button onClick="{{ hear }}" aria-label="Speak your answer" style="width: 150px; height: 150px; border-radius: 75px; background: #FF6B5B; border: 4px solid #1E2A3A; box-shadow: 7px 7px 0 #1E2A3A; cursor: pointer; display: flex; align-items: center; justify-content: center">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#1E2A3A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="#FFFFFF"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+        </button>
+        <div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 22px; color: #1E2A3A">Bolo, apne shabdon mein</div>
+        <button onClick="{{ hear }}" style="min-height: 44px; padding: 0 18px; background: #FFFFFF; border: 2.5px solid #1E2A3A; border-radius: 14px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px; color: #1E2A3A; cursor: pointer">Use sample answer</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ heard }}" hint-placeholder-val="{{ true }}">
+      <div style="align-self: flex-end; max-width: 300px; background: #2BB673; border: 3px solid #1E2A3A; border-radius: 18px 18px 4px 18px; padding: 10px 14px; font-size: 16px; line-height: 1.4; box-shadow: 4px 4px 0 #1E2A3A">"Paudhe patton mein khana banate hain. Dhoop chahiye. Aur hawa se carbon dioxide lete hain, bottle wala dikhaya tha."</div>
+
+      <div style="background: #FFFFFF; border: 3px solid #1E2A3A; border-radius: 18px; padding: 12px 14px; box-shadow: 5px 5px 0 #1E2A3A; display: flex; flex-direction: column; gap: 8px">
+        <div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px">What you know already</div>
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="{{ c.badge }}">{{ c.mark }}</span>
+            <span style="flex: 1; font-size: 15px; font-weight: 500">{{ c.label }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; gap: 10px; align-items: flex-end">
+        <span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #FFC93C; border: 3px solid #1E2A3A; display: flex; align-items: center; justify-content: center; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px">R</span>
+        <div style="background: #FFFFFF; border: 3px solid #1E2A3A; border-radius: 18px 18px 18px 4px; padding: 8px 12px; font-size: 15px; line-height: 1.4">Wah! Hawa wala hissa ekdum sahi. Ab homework English mein karte hain.</div>
+      </div>
+
+      <a href="StudentStory.dc.html" style="margin-top: auto; min-height: 56px; display: flex; align-items: center; justify-content: center; background: #FFC93C; border: 3px solid #1E2A3A; border-radius: 18px; box-shadow: 5px 5px 0 #1E2A3A; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 20px">Leg 2 · Ma'am's homework →</a>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { heard: false }; }
+  renderVals() {
+    const rows = [
+      ['Leaves make the food', 'yes'],
+      ['CO₂ comes from the air', 'yes'],
+      ['Sunlight is needed', 'yes'],
+      ['Chlorophyll helps', 'half'],
+      ['Oxygen comes out', 'no']
+    ];
+    const look = {
+      yes: ['✓', '#2BB673'],
+      half: ['~', '#FFC93C'],
+      no: ['?', '#FF6B5B']
+    };
+    const chips = rows.map(([label, st]) => ({
+      label,
+      mark: look[st][0],
+      badge: "flex: none; width: 30px; height: 30px; border-radius: 15px; border: 2.5px solid #1E2A3A; display: flex; align-items: center; justify-content: center; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 16px; color: #1E2A3A; background: " + look[st][1]
+    }));
+    return {
+      heard: this.state.heard,
+      notHeard: !this.state.heard,
+      hear: () => this.setState({ heard: true }),
+      chips
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "id": "math7.ch8",
+  "book_id": "math7_gp1",
+  "book_title": "Ganita Prakash Part 1: Textbook of Mathematics for Grade 7 (NCERT, 2026-27)",
+  "grade": 7,
+  "subject": "Maths",
+  "number": 8,
+  "title": "Working with Fractions",
+  "pages": { "start": 173, "end": null },
+  "source_pdf": "https://ncert.nic.in/textbook/pdf/gegp108.pdf",
+  "status": "SKELETON: sections and first question set confirmed from the PDF. Remaining page ranges and Figure it Out questions to be filled from the book.",
+  "content_note": "Maths homework lives in 'Figure it Out' sets after sections (4 sets in this chapter), each numbered from 1. Fractions in the PDF are stacked, so the voice prompt must say them ('ek bata do').",
+
+  "sections": [
+    { "id": "math7.ch8.s8_1", "number": "8.1", "title": "Multiplication of Fractions", "pages": { "start": 173, "end": null }, "concept_ids": ["math7.ch8.c1", "math7.ch8.c2"] },
+    { "id": "math7.ch8.s8_2", "number": "8.2", "title": "Division of Fractions", "pages": { "start": null, "end": null }, "concept_ids": ["math7.ch8.c3"] },
+    { "id": "math7.ch8.s8_3", "number": "8.3", "title": "Some Problems Involving Fractions", "pages": { "start": null, "end": null }, "concept_ids": ["math7.ch8.c4"] }
+  ],
+
+  "concepts": [
+    { "id": "math7.ch8.c1", "statement": "Multiplying a fraction by a whole number is repeated addition (e.g. 1/4 km each hour for 3 hours = 3/4 km).", "plain_hinglish": "Fraction ko number se guna karna matlab baar baar jodna.",
+      "keywords": { "en": ["times", "multiply", "three fourth"], "hinglish": ["guna", "baar", "teen chauthai", "paune"], "hi": ["गुणा", "बार"] },
+      "misconceptions": [{ "id": "m1", "belief": "Multiply both numerator and denominator by the whole number.", "source": "Common" }] },
+    { "id": "math7.ch8.c2", "statement": "Multiplying two fractions gives a part of a part, which can be shown as an area in a unit square.", "plain_hinglish": "Do fraction ka guna = hisse ka hissa.",
+      "keywords": { "en": ["of", "part of", "area"], "hinglish": ["ka hissa", "hisse ka hissa"], "hi": ["का हिस्सा"] },
+      "misconceptions": [{ "id": "m2", "belief": "Multiplying always makes a number bigger.", "source": "Common" }] },
+    { "id": "math7.ch8.c3", "statement": "Dividing by a fraction is the same as multiplying by its reciprocal.", "plain_hinglish": "Fraction se bhaag = ulte fraction se guna.",
+      "keywords": { "en": ["divide", "reciprocal", "flip"], "hinglish": ["bhaag", "ulta", "palat"], "hi": ["भाग", "उल्टा"] },
+      "misconceptions": [{ "id": "m3", "belief": "Dividing always makes a number smaller.", "source": "Common" }] },
+    { "id": "math7.ch8.c4", "statement": "Everyday word problems can be solved by deciding whether to multiply or divide fractions.", "plain_hinglish": "Sawaal padh ke tay karo: guna ya bhaag.",
+      "keywords": { "en": ["word problem"], "hinglish": ["sawaal"], "hi": ["सवाल"] }, "misconceptions": [] }
+  ],
+
+  "question_sets": [
+    {
+      "id": "math7.ch8.fio1", "kind": "figure_it_out", "title": "Figure it Out (set 1)", "after_section_id": "math7.ch8.s8_1", "pages": { "start": null, "end": null },
+      "questions": [
+        { "id": "math7.ch8.fio1.q1", "number": 1, "type": "numeric",
+          "stem_paraphrase": "Tenzin drinks half a glass of milk every day. How much does he drink in a week? In January?",
+          "concept_ids": ["math7.ch8.c1"], "needs_figure": false, "voice_mode": "as_is",
+          "voice_prompt_hinglish": "Tenzin roz aadha glass doodh peeta hai. Ek hafte mein kitne glass? Aur poori January mein?",
+          "answer_rubric": { "must_include": ["3 and a half", "15 and a half"], "accept_synonyms": ["saadhe teen", "7/2", "saadhe pandrah", "31/2"] } },
+        { "id": "math7.ch8.fio1.q2", "number": 2, "type": "numeric",
+          "stem_paraphrase": "A team builds 1 km of water canal in 8 days. How much do they build in one day?",
+          "concept_ids": ["math7.ch8.c1"], "needs_figure": false, "voice_mode": "as_is",
+          "voice_prompt_hinglish": "Ek team 8 din mein 1 km nahar banati hai. Ek din mein kitni?",
+          "answer_rubric": { "must_include": ["1/8"], "accept_synonyms": ["ek bata aath", "aathva hissa"] } }
+      ]
+    },
+    { "id": "math7.ch8.fio2", "kind": "figure_it_out", "title": "Figure it Out (set 2)", "note": "Starts with finding products of fractions using a unit square. TODO: fill from book.", "questions": [] },
+    { "id": "math7.ch8.fio3", "kind": "figure_it_out", "title": "Figure it Out (set 3)", "note": "Starts with a water-related problem. TODO: fill from book.", "questions": [] },
+    { "id": "math7.ch8.fio4", "kind": "figure_it_out", "title": "Figure it Out (set 4)", "note": "TODO: fill from book.", "questions": [] }
+  ]
+}

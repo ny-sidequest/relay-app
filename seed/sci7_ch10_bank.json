@@ -1,0 +1,141 @@
+{
+  "chapter_id": "sci7.ch10",
+  "note": "Question bank for the Understanding Call (home language) and Relay Run (English). Concept ids match sci7_ch10.json. Keyword lists for matching live in sci7_ch10.json concepts[].keywords; extra English answer keywords are here.",
+  "stretch": {
+    "min_score_pct": 60,
+    "prompt_hi": "Ek sawaal soch ke batao: agar kisi patte ke neeche vaseline laga do, toh us patte mein khana banega ya nahi? Kyun?",
+    "concept_ids": ["sci7.ch10.c7", "sci7.ch10.c4"],
+    "accept": ["nahi", "no", "chhed band", "stomata", "hawa", "air", "carbon dioxide", "co2"],
+    "credit_concepts": ["sci7.ch10.c4"]
+  },
+  "concepts": {
+    "sci7.ch10.c2": {
+      "label_en": "Leaves make the food",
+      "idea_units": ["food is made in the leaves", "stored as starch"],
+      "call": {
+        "open_probe_hi": "Paudha apna khana kahan banata hai?",
+        "hint_hi": "Socho, paudhe ka kaunsa hissa hara aur chapta hota hai?",
+        "choices_hi": ["Patton mein", "Mitti mein"],
+        "correct_choice": 0,
+        "trap_hi": "Toh paudha apna khana mitti se leta hai na?",
+        "trap_correct_answer": "no"
+      },
+      "run": {
+        "r1": { "type": "mcq", "q": "Where does a plant make its food? A) In the soil  B) In the leaves  C) In the roots", "options": ["soil", "leaves", "roots"], "answer": 1 },
+        "r2": { "type": "short", "q": "Which part of the plant is called its food factory?", "keywords": ["leaf", "leaves"] },
+        "r3": { "type": "explain", "q": "Why are leaves called the food factories of a plant?", "keywords": ["leaves", "make", "food"], "min_hits": 2 },
+        "r4": { "type": "apply", "q": "A potato turns blue-black with iodine. Where was that starch made, and how did it reach the potato?", "keywords": ["leaves", "phloem", "transported", "carried"], "min_hits": 2 }
+      },
+      "model_sentence_en": "Plants make their food in their leaves.",
+      "story_hi": "Socho patta ek chhoti si rasoi hai. Jadein sirf paani laati hain, jaise koi bahar se paani bhar ke laaye. Khana toh rasoi mein, yaani patte mein, banta hai."
+    },
+    "sci7.ch10.c3": {
+      "label_en": "Chlorophyll helps",
+      "idea_units": ["chlorophyll is the green pigment", "needed to make food"],
+      "call": {
+        "open_probe_hi": "Patte hare kyun hote hain, aur woh hara rang kis kaam aata hai?",
+        "hint_hi": "Uska naam 'C' se shuru hota hai, cl... ?",
+        "choices_hi": ["Chlorophyll", "Starch"],
+        "correct_choice": 0,
+        "trap_hi": "Laal ya baingani patte khana nahi bana sakte, hai na?",
+        "trap_correct_answer": "no"
+      },
+      "run": {
+        "r1": { "type": "mcq", "q": "What gives leaves their green colour? A) Starch  B) Chlorophyll  C) Water", "options": ["starch", "chlorophyll", "water"], "answer": 1 },
+        "r2": { "type": "short", "q": "Name the green pigment in leaves.", "keywords": ["chlorophyll"] },
+        "r3": { "type": "explain", "q": "Why did only the green parts of Bhaskar's leaf turn blue-black in the iodine test?", "keywords": ["chlorophyll", "green", "starch", "food"], "min_hits": 2 },
+        "r4": { "type": "apply", "q": "Some leaves are red or purple. Can they still make food? Why?", "keywords": ["yes", "chlorophyll", "hidden", "other colours"], "min_hits": 2 }
+      },
+      "model_sentence_en": "Chlorophyll is the green pigment that helps leaves make food.",
+      "story_hi": "Patton mein chlorophyll naam ka hara rang hota hai. Yeh dhoop ko pakadta hai, jaise rasoi ka chulha aag pakadta hai. Bina chulhe ke khana kaise banega?"
+    },
+    "sci7.ch10.c4": {
+      "label_en": "CO₂ comes from the air",
+      "idea_units": ["carbon dioxide is taken from the air", "needed to make food"],
+      "call": {
+        "open_probe_hi": "Khana banane ke liye paudha hawa se kya leta hai?",
+        "hint_hi": "Woh gas jo hum saans mein bahar chhodte hain.",
+        "choices_hi": ["Carbon dioxide", "Oxygen"],
+        "correct_choice": 0,
+        "trap_hi": "Toh paudha khana banane ke liye hawa se oxygen leta hai na?",
+        "trap_correct_answer": "no"
+      },
+      "run": {
+        "r1": { "type": "mcq", "q": "Which gas does a plant take from the air to make food? A) Oxygen  B) Carbon dioxide  C) Nitrogen", "options": ["oxygen", "carbon dioxide", "nitrogen"], "answer": 1 },
+        "r2": { "type": "short", "q": "Which gas from the air do plants need to make food?", "keywords": ["carbon dioxide", "co2"] },
+        "r3": { "type": "explain", "q": "In the bottle experiment, caustic soda took away the carbon dioxide. What happened to the part of the leaf inside, and why?", "keywords": ["no starch", "no food", "carbon dioxide", "needed"], "min_hits": 2 },
+        "r4": { "type": "apply", "q": "Vani kept one plant in sunlight but without carbon dioxide. Will it make starch? Explain.", "keywords": ["no", "carbon dioxide", "needed", "cannot"], "min_hits": 2 }
+      },
+      "model_sentence_en": "Plants take carbon dioxide from the air to make food.",
+      "story_hi": "Hum saans mein jo carbon dioxide chhodte hain, paudha usi ko leta hai. Jaise bina aate ke roti nahi banti, waise bina carbon dioxide ke paudhe ka khana nahi banta."
+    },
+    "sci7.ch10.c5": {
+      "label_en": "Oxygen comes out",
+      "idea_units": ["oxygen is released", "during photosynthesis in sunlight"],
+      "call": {
+        "open_probe_hi": "Khana banate waqt paudha kuch bahar bhi nikalta hai kya?",
+        "hint_hi": "Paani ke paudhe se dhoop mein chhote bulbule nikle the, yaad hai?",
+        "choices_hi": ["Oxygen", "Mitti"],
+        "correct_choice": 0,
+        "trap_hi": "Paudhe sirf gas lete hain, kuch bahar nahi nikalte, hai na?",
+        "trap_correct_answer": "no"
+      },
+      "run": {
+        "r1": { "type": "mcq", "q": "Which gas comes out of a plant when it makes food? A) Oxygen  B) Smoke  C) Carbon dioxide", "options": ["oxygen", "smoke", "carbon dioxide"], "answer": 0 },
+        "r2": { "type": "short", "q": "Which gas do plants give out during photosynthesis?", "keywords": ["oxygen"] },
+        "r3": { "type": "explain", "q": "Why did bubbles come out of the water plant only in sunlight?", "keywords": ["oxygen", "sunlight", "photosynthesis", "food"], "min_hits": 2 },
+        "r4": { "type": "apply", "q": "If every plant disappeared, what would we not get? Give two things.", "keywords": ["food", "oxygen"], "min_hits": 2 }
+      },
+      "model_sentence_en": "Plants give out oxygen when they make food in sunlight.",
+      "story_hi": "Rasoi mein khana banta hai toh dhuan nikalta hai na? Patte ki rasoi ka 'dhuan' oxygen hai. Wahi bulbule hain, aur wahi hum saans mein lete hain."
+    },
+    "sci7.ch10.c6": {
+      "label_en": "Word equation",
+      "idea_units": ["carbon dioxide + water", "with sunlight and chlorophyll", "gives glucose + oxygen"],
+      "call": {
+        "open_probe_hi": "Photosynthesis mein kya kya andar jaata hai, aur kya banta hai?",
+        "hint_hi": "Andar do cheezein jaati hain: ek hawa se, ek jadon se. Bahar do cheezein aati hain.",
+        "choices_hi": ["Carbon dioxide aur paani andar, glucose aur oxygen bahar", "Oxygen aur mitti andar, paani bahar"],
+        "correct_choice": 0,
+        "trap_hi": "Photosynthesis andhere mein bhi ho jaata hai, hai na?",
+        "trap_correct_answer": "no"
+      },
+      "run": {
+        "r1": { "type": "mcq", "q": "Photosynthesis makes: A) glucose and oxygen  B) soil and water  C) smoke and heat", "options": ["glucose and oxygen", "soil and water", "smoke and heat"], "answer": 0 },
+        "r2": { "type": "short", "q": "Name the two things a plant uses to make glucose.", "keywords": ["carbon dioxide", "co2", "water"], "min_hits": 2 },
+        "r3": { "type": "explain", "q": "Say the word equation for photosynthesis.", "keywords": ["carbon dioxide", "water", "sunlight", "chlorophyll", "glucose", "oxygen"], "min_hits": 4 },
+        "r4": { "type": "apply", "q": "Photosynthesis and respiration keep a balance in nature. How?", "keywords": ["oxygen", "carbon dioxide", "plants", "animals", "balance"], "min_hits": 3 }
+      },
+      "model_sentence_en": "Carbon dioxide and water, with sunlight and chlorophyll, make glucose and oxygen.",
+      "story_hi": "Patte ki rasoi mein teen cheezein aati hain: jad se paani, hawa se carbon dioxide, aur suraj se roshni. Chlorophyll inse glucose banata hai, aur oxygen bahar nikalti hai."
+    }
+  },
+  "personas": {
+    "riya": {
+      "note": "Average student, ~64% understanding. Used by 'Use sample answer'.",
+      "free_recall": "Paudhe patton mein khana banate hain. Dhoop chahiye. Aur hawa se carbon dioxide lete hain, bottle wala dikhaya tha.",
+      "probe_answers": { "sci7.ch10.c5": { "open": "Haan, oxygen nikalti hai, bulbule!" }, "sci7.ch10.c6": { "open": "Pata nahi...", "hint": "Carbon dioxide aur paani, phir glucose aur oxygen" }, "sci7.ch10.c3": { "open": "Hara rang... chlorophyll" } },
+      "trap": "Nahi, mitti se paani aata hai, khana patte banate hain.",
+      "stretch": "Nahi banega, kyunki chhed band ho jaayenge toh carbon dioxide andar nahi jaayegi.",
+      "homework_first_try": "We will not get food.",
+      "homework_retry": "We will not get oxygen to breathe!"
+    },
+    "aman": {
+      "note": "Struggling student, ~3% understanding, misconception flagged.",
+      "free_recall": "Paudhe... paani peete hain.",
+      "probe_answers": { "sci7.ch10.c2": { "open": "Pata nahi", "hint": "Pata nahi", "choice": 0 }, "sci7.ch10.c4": { "open": "Nahi pata", "hint": "Oxygen?", "choice": 1 }, "sci7.ch10.c5": { "open": "Nahi", "hint": "Nahi pata", "choice": 1 } },
+      "trap": "Haan, mitti se khana lete hain.",
+      "homework_first_try": "Khana nahi milega.",
+      "homework_retry": "No food."
+    },
+    "pooja": {
+      "note": "Strong student, ~90% understanding.",
+      "free_recall": "Aaj humne padha ki paudhe patton mein chlorophyll aur dhoop ki madad se khana banate hain. Woh hawa se carbon dioxide lete hain aur jad se paani, aur glucose banta hai, oxygen bahar nikalti hai. Caustic soda wali bottle mein starch nahi bana.",
+      "probe_answers": {},
+      "trap": "Nahi, khana patte banate hain, mitti se sirf paani aur minerals aate hain.",
+      "stretch": "Nahi banega, stomata band ho jaayenge toh carbon dioxide nahi milegi.",
+      "homework_first_try": "We will not get food and we will not get oxygen to breathe.",
+      "homework_retry": ""
+    }
+  }
+}

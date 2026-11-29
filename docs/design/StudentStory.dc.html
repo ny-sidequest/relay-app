@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Student homework wrong answer story</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Hind:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E2A3A;text-decoration:none}a:hover{color:#1E2A3A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFF6DD; font-family: 'Hind', sans-serif; color: #1E2A3A; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="padding: 18px 20px 10px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px">Leg 2 · Ma'am's homework</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600">Q 2 OF 3</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+      <span style="height: 12px; border-radius: 6px; background: #2BB673; border: 2px solid #1E2A3A"></span>
+      <span style="{{ bar2 }}"></span>
+      <span style="height: 12px; border-radius: 6px; background: #FFFFFF; border: 2px solid #1E2A3A"></span>
+    </div>
+  </header>
+
+  <main style="flex: 1; overflow: hidden; padding: 6px 20px 20px; display: flex; flex-direction: column; gap: 12px">
+    <div style="background: #FFFFFF; border: 3px solid #1E2A3A; border-radius: 18px; padding: 12px 14px; box-shadow: 5px 5px 0 #1E2A3A">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #4A5363">FROM SHARMA MA'AM · BOOK Q2, P.150</div>
+      <div style="margin-top: 4px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 19px; line-height: 1.3">Imagine every plant on Earth disappeared. What would we not get?</div>
+      <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
+        <span style="font-size: 12px; color: #4A5363">Useful words:</span>
+        <span style="font-size: 13px; font-weight: 600; background: #EAF7E9; border: 2px solid #1E2A3A; border-radius: 10px; padding: 1px 8px">food</span>
+        <span style="font-size: 13px; font-weight: 600; background: #EAF7E9; border: 2px solid #1E2A3A; border-radius: 10px; padding: 1px 8px">oxygen</span>
+        <span style="font-size: 13px; font-weight: 600; background: #EAF7E9; border: 2px solid #1E2A3A; border-radius: 10px; padding: 1px 8px">breathe</span>
+      </div>
+    </div>
+
+    <sc-if value="{{ isAsk }}" hint-placeholder-val="{{ false }}">
+      <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px">
+        <button onClick="{{ answer }}" aria-label="Speak your answer" style="width: 130px; height: 130px; border-radius: 65px; background: #FF6B5B; border: 4px solid #1E2A3A; box-shadow: 6px 6px 0 #1E2A3A; cursor: pointer; display: flex; align-items: center; justify-content: center">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#1E2A3A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="#FFFFFF"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+        </button>
+        <button onClick="{{ answer }}" style="min-height: 44px; padding: 0 18px; background: #FFFFFF; border: 2.5px solid #1E2A3A; border-radius: 14px; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 15px; color: #1E2A3A; cursor: pointer">Use sample answer</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isStory }}" hint-placeholder-val="{{ true }}">
+      <div style="align-self: flex-end; max-width: 290px; background: #FFC93C; border: 3px solid #1E2A3A; border-radius: 18px 18px 4px 18px; padding: 8px 14px; font-size: 16px">"We will not get food."</div>
+      <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 16px">Good English! Half right. Ek aur cheez hai, kahani suno:</div>
+
+      <div style="background: #7B61FF; border: 3px solid #1E2A3A; border-radius: 20px; box-shadow: 5px 5px 0 #1E2A3A; overflow: hidden">
+        <div style="height: 120px; background: #EAF7E9; border-bottom: 3px solid #1E2A3A; display: flex; align-items: center; justify-content: center">
+          <svg width="220" height="104" viewBox="0 0 220 104" role="img" aria-label="A leaf drawn as a kitchen giving out oxygen like steam">
+            <path d="M30 88 C30 30 100 12 150 20 C150 70 110 96 30 88 Z" fill="#2BB673" stroke="#1E2A3A" stroke-width="3"></path>
+            <path d="M34 86 L140 26" stroke="#1E2A3A" stroke-width="2.5" fill="none"></path>
+            <rect x="72" y="58" width="34" height="22" rx="4" fill="#FF6B5B" stroke="#1E2A3A" stroke-width="2.5"></rect>
+            <path d="M80 54 q-6 -10 0 -18 M92 54 q-6 -10 0 -18" stroke="#1E2A3A" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+            <circle cx="170" cy="30" r="14" fill="#FFC93C" stroke="#1E2A3A" stroke-width="2.5"></circle>
+            <text x="164" y="35" font-family="Baloo 2, sans-serif" font-weight="800" font-size="14" fill="#1E2A3A">O₂</text>
+            <circle cx="196" cy="58" r="10" fill="#FFFFFF" stroke="#1E2A3A" stroke-width="2.5"></circle>
+            <circle cx="186" cy="84" r="7" fill="#FFFFFF" stroke="#1E2A3A" stroke-width="2.5"></circle>
+          </svg>
+        </div>
+        <div style="padding: 12px 14px; color: #FFFFFF; font-size: 16px; line-height: 1.45">Patta ek chhoti rasoi hai. Jab khana banta hai, rasoi se dhuan nikalta hai na? Patte ki rasoi ka "dhuan" <b>oxygen</b> hai, jo hum saans mein lete hain.</div>
+        <div style="padding: 0 14px 12px; display: flex; align-items: center; gap: 8px; color: #FFFFFF; font-size: 13px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7"></path></svg>
+          Playing · Sharma Ma'am's example
+        </div>
+      </div>
+
+      <button onClick="{{ retry }}" style="margin-top: auto; min-height: 56px; background: #FFC93C; border: 3px solid #1E2A3A; border-radius: 18px; box-shadow: 5px 5px 0 #1E2A3A; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 19px; color: #1E2A3A; cursor: pointer">Try again in English</button>
+    </sc-if>
+
+    <sc-if value="{{ isRight }}" hint-placeholder-val="{{ false }}">
+      <div style="align-self: flex-end; max-width: 290px; background: #FFC93C; border: 3px solid #1E2A3A; border-radius: 18px 18px 4px 18px; padding: 8px 14px; font-size: 16px">"We will not get oxygen to breathe!"</div>
+      <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center">
+        <div style="width: 110px; height: 110px; border-radius: 55px; background: #2BB673; border: 4px solid #1E2A3A; box-shadow: 6px 6px 0 #1E2A3A; display: flex; align-items: center; justify-content: center; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 54px">✓</div>
+        <div style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 28px">Ekdum sahi!</div>
+        <div style="font-size: 16px; color: #4A5363">Idea ✓ · English ✓ · baton passed</div>
+      </div>
+      <a href="StudentRun.dc.html" style="min-height: 56px; display: flex; align-items: center; justify-content: center; background: #3DA5F4; border: 3px solid #1E2A3A; border-radius: 18px; box-shadow: 5px 5px 0 #1E2A3A; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 19px">Next →</a>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { step: 'ask' }; }
+  renderVals() {
+    const st = this.state.step;
+    return {
+      isAsk: st === 'ask',
+      isStory: st === 'story',
+      isRight: st === 'right',
+      answer: () => this.setState({ step: 'story' }),
+      retry: () => this.setState({ step: 'right' }),
+      bar2: 'height: 12px; border-radius: 6px; border: 2px solid #1E2A3A; background: ' + (st === 'right' ? '#2BB673' : '#FFC93C')
+    };
+  }
+}
+</script>
+</body>
+</html>
