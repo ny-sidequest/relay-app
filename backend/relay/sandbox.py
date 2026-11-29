@@ -3,7 +3,7 @@ import re
 import shutil
 import threading
 import time
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from functools import lru_cache
 
 from sqlalchemy.pool import NullPool
@@ -83,18 +83,30 @@ def _path(sid: str):
     return sandbox_dir() / f"{sid}.db"
 
 
+def _copy_seed(path) -> None:
+    """Copy then rename, so a reader never sees a half-written database."""
+    tmp = path.with_suffix(".tmp")
+    shutil.copyfile(seed_path(), tmp)
+    tmp.replace(path)
+
+
 def _ensure(sid: str):
     path = _path(sid)
     if not path.exists():
-        cleanup(keep=MAX_SANDBOXES - 1)
-        shutil.copyfile(seed_path(), path)
+        with _lock(sid):
+            if not path.exists():
+                cleanup(keep=MAX_SANDBOXES - 1)
+                _copy_seed(path)
     return path
 
 
 @contextmanager
 def session(sid: str, write: bool = False):
-    """A session on this sandbox. Writes bump the sync version."""
-    with _lock(sid):
+    """A session on this sandbox. Writes are serialised and bump the sync version.
+
+    Reads don't take the lock, so polling stays live while a write waits on a language model.
+    """
+    with _lock(sid) if write else nullcontext():
         engine = _engine(_ensure(sid))
         try:
             with Session(engine, expire_on_commit=False) as s:
@@ -113,7 +125,7 @@ def reset(sid: str, scenario: str | None = None) -> None:
         with session(sid) as s:
             meta = s.get(M.SandboxMeta, 1)
             version, keep = meta.version, scenario or meta.scenario
-        shutil.copyfile(seed_path(), _path(sid))
+        _copy_seed(_path(sid))
         with session(sid) as s:
             meta = s.get(M.SandboxMeta, 1)
             meta.version, meta.scenario = version + 1, keep

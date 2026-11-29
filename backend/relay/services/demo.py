@@ -2,6 +2,7 @@
 from sqlmodel import Session
 
 from ..engines.curriculum import Curriculum
+from ..providers import llm
 from ..world import CLOCKS, SAMPLE_LOGS, SAMPLE_OWN_QUESTION, TODAY, at
 from . import common, notify, student, teacher
 
@@ -98,6 +99,11 @@ def _play(s: Session, cur: Curriculum, who: str, until_call_ends: bool = False, 
 
 def act(s: Session, cur: Curriculum, scene: int) -> None:
     """Perform one scene's action. Safe to repeat."""
+    with llm.keyless():
+        _act(s, cur, scene)
+
+
+def _act(s: Session, cur: Curriculum, scene: int) -> None:
     scenario, who = common.meta(s).scenario, hero(s)
     if is_done(s, cur, scene):
         return
