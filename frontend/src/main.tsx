@@ -1,3 +1,7 @@
 import { createRoot } from 'react-dom/client'
+import App from './App'
+import './styles/base.css'
+import './styles/teacher.css'
+import './styles/parent.css'
 
-createRoot(document.getElementById('root')!).render(<h1>Relay — what's taught in class, carried home.</h1>)
+createRoot(document.getElementById('root')!).render(<App />)

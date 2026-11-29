@@ -1,12 +1,26 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
+from sqlmodel import select
 
 from .. import models as M
 from .. import sandbox
-from ..world import CLOCKS
+from ..services import notify
+from ..providers import llm
+from ..world import CLOCKS, SCHOOL_NAME
 from .deps import sid
 
 router = APIRouter(prefix="/api")
+
+
+@router.get("/meta")
+def app_meta(me: str = Depends(sid)):
+    with sandbox.session(me) as s:
+        students = s.exec(select(M.Student).order_by(M.Student.section_id, M.Student.roll)).all()
+        guardians = {g.student_id: g for g in s.exec(select(M.Guardian))}
+        return {"ai_mode": llm.ai_mode(), "tts": "browser", "school": SCHOOL_NAME,
+                "teachers": [t.model_dump() for t in s.exec(select(M.Teacher))],
+                "students": [{"id": x.id, "name": x.name, "section": x.section_id, "guardian_id": guardians[x.id].id,
+                              "guardian": f"{guardians[x.id].relation} · {guardians[x.id].name}"} for x in students]}
 
 
 @router.get("/health")
@@ -34,12 +48,12 @@ class ClockIn(BaseModel):
 
 @router.post("/demo/clock")
 def set_clock(body: ClockIn, me: str = Depends(sid)):
-    from fastapi import HTTPException
-
     if body.clock not in CLOCKS:
         raise HTTPException(422, f"clock must be one of {list(CLOCKS)}")
     with sandbox.session(me, write=True) as s:
         meta = s.get(M.SandboxMeta, 1)
         meta.clock = CLOCKS[body.clock]
         s.add(meta)
+        s.flush()
+        notify.tick(s, sandbox.curriculum())
     return {"ok": True}
