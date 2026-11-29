@@ -60,6 +60,11 @@
 .demo-tabs button[aria-selected='true'] { background: #1E2A3A; color: #FFFDF7; }
 @media (max-width: 899px) {
   .demo-wrap { padding-left: 16px; padding-right: 16px; }
+  .demo-brand span, .demo-clock { display: none; }
+  .demo-controls label { font-size: 0; }
+  .demo-controls select { font-size: 14px; max-width: 190px; }
+  .demo-timeline { flex-wrap: nowrap; overflow-x: auto; }
+  .demo-timeline button { flex: none; }
   .demo-narrator .demo-wrap { gap: 8px; padding-top: 10px; padding-bottom: 10px; }
   .demo-story { flex-basis: 100%; }
   .demo-story h1 { font-size: 19px; }

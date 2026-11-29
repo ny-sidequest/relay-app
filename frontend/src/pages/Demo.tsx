@@ -34,11 +34,18 @@ export default function Demo() {
   const [tab, setTab] = useState<Phone['key']>('teacher')
   const [trying, setTrying] = useState(false)
   const frames = useRef<Record<string, HTMLIFrameElement | null>>({})
+  const timeline = useRef<HTMLElement>(null)
 
   useEffect(() => {
     if (data && data.active !== 'all') setTab(data.active)
     setTrying(false)
   }, [data?.scene, data?.active])
+
+  useEffect(() => {
+    const bar = timeline.current
+    const step = bar?.querySelector<HTMLElement>('[aria-current]')
+    if (bar && step) bar.scrollLeft = step.offsetLeft - bar.clientWidth / 2
+  }, [data?.scene])
 
   if (!data) return <Loading error={error} />
   const last = data.labels.length - 1
@@ -77,7 +84,7 @@ export default function Demo() {
             <button disabled={busy} onClick={() => act('/demo/reset')}>Reset</button>
           </div>
         </div>
-        <nav className="demo-wrap demo-timeline" aria-label="Scenes">
+        <nav ref={timeline} className="demo-wrap demo-timeline" aria-label="Scenes">
           {data.labels.map((label, i) => (
             <button key={label} disabled={busy} aria-current={i === data.scene ? 'step' : undefined}
               className={i < data.scene ? 'past' : ''} onClick={() => go(i)}>{label}</button>
