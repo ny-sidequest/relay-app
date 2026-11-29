@@ -1,0 +1,11 @@
+services:
+  relay:
+    build: .
+    ports:
+      - "3000:3000"
+    # Keys are optional. With no .env file these are empty and Relay runs in demo mode.
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      RELAY_CLAUDE_MODEL: ${RELAY_CLAUDE_MODEL:-}
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+    restart: unless-stopped
