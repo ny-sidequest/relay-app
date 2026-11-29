@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import DemoDrawer from './components/DemoDrawer'
 import { LiveProvider } from './lib/live'
 import { embedded } from './lib/speech'
+import Parent from './pages/Parent'
 import StudentHome from './pages/student/Home'
 import Leg from './pages/student/Leg'
 import ClassPage from './pages/teacher/ClassPage'
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="/teacher/:id/classes/:section?" element={<ClassPage />} />
           <Route path="/student/:id" element={<StudentHome />} />
           <Route path="/student/:id/:leg" element={<Leg />} />
+          <Route path="/parent/:id" element={<Parent />} />
           <Route path="*" element={<div className="state"><b>Relay — what's taught in class, carried home.</b></div>} />
         </Routes>
         {!embedded && <DemoDrawer />}

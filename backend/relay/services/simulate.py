@@ -23,7 +23,7 @@ def noise(student_id: str, salt: str) -> float:
 
 def peer_height(student: M.Student) -> int:
     """Tonight's Relay Run height for a classmate who isn't being played."""
-    return max(0, min(15, int(student.ability * 11 + noise(student.id, "run") * 5 - 1)))
+    return max(0, min(15, int(student.ability * 9 + noise(student.id, "run") * 4 - 1)))
 
 
 def today_concepts(s: Session, cur: Curriculum, section_id: str) -> tuple[list[str], list[str]]:
