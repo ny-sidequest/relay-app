@@ -16,6 +16,7 @@ a:hover { color: #C4452F; }
 .screen > main > * { flex-shrink: 0; }
 
 .state { min-height: 100dvh; display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+.state-retry { min-height: 44px; padding: 0 20px; border: 2px solid var(--ink); border-radius: 8px; background: #FFFDF7; font-weight: 600; }
 .error-line { font-size: 14px; font-weight: 600; color: #8F2414; background: #FDE4DF; border: 1.5px solid #C4452F; border-radius: 8px; padding: 8px 10px; }
 .mode-badge { align-self: flex-start; display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; text-transform: uppercase; color: #146142; background: #FFFDF7; border: 1.5px solid #1D7A55; border-radius: 4px; padding: 3px 8px; }
 

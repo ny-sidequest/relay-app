@@ -1,5 +1,6 @@
 // Demo controls on every page: clock, scenario, reset.
 import { useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { useAction, useLive } from '../lib/live'
 import { CLOCKS, SCENARIOS, clockKey } from '../lib/demo'
 import { Sliders } from './Icons'
@@ -9,6 +10,8 @@ export default function DemoDrawer() {
   const [open, setOpen] = useState(false)
   const { sync } = useLive()
   const { act, busy, error } = useAction()
+  const demo = useLocation().pathname === '/demo' // the stage has its own header controls
+  if (demo) return null
 
   return (
     <>
@@ -39,7 +42,7 @@ export default function DemoDrawer() {
           </label>
           <button className="drawer-reset" disabled={busy} onClick={() => act('/demo/reset')}>Reset demo</button>
           {error && <div className="error-line" role="alert">{error}</div>}
-          <nav><a href="/">Home</a><a href="/demo">Guided demo</a></nav>
+          <nav><Link to="/" onClick={() => setOpen(false)}>Home</Link><Link to="/demo" onClick={() => setOpen(false)}>Guided demo</Link></nav>
         </aside>
       )}
     </>

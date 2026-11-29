@@ -1,0 +1,70 @@
+/* Home page and guided demo stage. */
+.home { min-height: 100dvh; background: #FAF4E4; }
+.home main { max-width: 620px; margin: 0 auto; padding: 28px 20px 48px; display: flex; flex-direction: column; gap: 16px; }
+.home header { display: flex; flex-direction: column; gap: 8px; }
+.home h1 { font-family: var(--head); font-weight: 800; font-size: 56px; line-height: 1; }
+.home h2 { font-family: var(--head); font-size: 20px; margin: 8px 0 0; }
+.home h3 { font-family: var(--head); font-size: 18px; }
+.home-line { font-family: var(--head); font-weight: 700; font-size: 22px; line-height: 1.25; }
+.home-lane { height: 8px; background: repeating-linear-gradient(90deg, #C4452F 0 22px, transparent 22px 32px); }
+.home-demo { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 16px; background: #FFC93C; border: 3px solid #1E2A3A; border-radius: 16px; box-shadow: 6px 6px 0 #1E2A3A; font-family: var(--head); font-weight: 800; font-size: 26px; text-align: center; }
+.home-demo:hover { color: #1E2A3A; transform: translate(1px, 1px); box-shadow: 4px 4px 0 #1E2A3A; }
+.home-demo small { font-family: var(--body); font-weight: 600; font-size: 14px; }
+.home-card { background: #FFFDF7; border: 2px solid #1E2A3A; border-radius: 12px; box-shadow: 4px 4px 0 #1E2A3A; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.home-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.home-row a, .home-pick button { min-height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 16px; border: 2px solid #1E2A3A; border-radius: 8px; background: #FFFDF7; font-weight: 600; }
+.home-row small { color: #5B6472; font-weight: 500; }
+.home-pick { display: flex; gap: 8px; }
+.home-pick select { flex: 1; min-width: 0; min-height: 44px; border: 1.5px solid #8A94A4; border-radius: 8px; background: #FFFFFF; padding: 0 8px; }
+.home footer { font-size: 14px; color: #3E4756; display: flex; flex-direction: column; gap: 4px; }
+
+.demo { min-height: 100dvh; display: flex; flex-direction: column; background: #FAF4E4; }
+.demo-wrap { width: 100%; max-width: 1360px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.demo-head { border-bottom: 2px solid #1E2A3A; background: #FFFDF7; }
+.demo-top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding-top: 8px; padding-bottom: 4px; }
+.demo-brand { display: flex; align-items: baseline; gap: 12px; }
+.demo-brand a { font-family: var(--head); font-weight: 800; font-size: 28px; }
+.demo-brand span { font-size: 15px; color: #5B6472; }
+.demo-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.demo-controls .mode-badge { align-self: center; }
+.demo-clock { font-family: var(--mono); font-size: 12px; font-weight: 600; }
+.demo-controls label { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.demo-controls select, .demo-controls button { min-height: 44px; border: 1.5px solid #1E2A3A; border-radius: 6px; background: #FFFDF7; font-size: 14px; padding: 0 10px; }
+.demo-controls button { font-weight: 600; }
+.demo-timeline { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 8px; }
+.demo-timeline button { min-height: 36px; padding: 0 12px; border-radius: 18px; font-size: 13px; font-weight: 600; background: #FFFDF7; color: #5B6472; border: 1.5px solid #CFC3A6; }
+.demo-timeline button.past { color: #146142; border-color: #1D7A55; }
+.demo-timeline button[aria-current='step'] { background: #B23A26; color: #FFFDF7; border: 2px solid #B23A26; opacity: 1; }
+.demo-main { flex: 1; padding-top: 12px; padding-bottom: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.demo-phones { display: flex; justify-content: center; gap: 36px; }
+.demo-phone { display: flex; flex-direction: column; gap: 6px; transition: opacity .2s; opacity: .45; }
+.demo-phone:hover, .demo-phone:focus-within, .demo-phone.active { opacity: 1; }
+.demo-label { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.demo-label b { font-family: var(--mono); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+.demo-label span { font-size: 12px; color: #5B6472; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.demo-screen { position: relative; overflow: hidden; border-radius: 28px; outline: 2px solid #CFC3A6; background: #FFFDF7; }
+.demo-phone.active .demo-screen { outline: 3px solid #1E2A3A; box-shadow: 7px 7px 0 #1E2A3A; }
+.demo-phone.trying .demo-screen { outline: 4px solid #C4452F; }
+.demo-screen iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: top left; }
+.demo-narrator { position: sticky; bottom: 0; z-index: 10; background: #1E2A3A; color: #FFFDF7; }
+.demo-narrator .demo-wrap { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; }
+.demo-story { flex: 999 1 520px; min-width: 0; }
+.demo-kicker { font-family: var(--mono); font-size: 12px; color: #F6D58A; letter-spacing: 1px; text-transform: uppercase; }
+.demo-story h1 { font-family: var(--head); font-weight: 700; font-size: 24px; line-height: 1.2; margin: 2px 0 0; }
+.demo-story p { font-size: 16px; line-height: 1.45; color: #D9DEE6; margin-top: 4px; }
+.demo-buttons { flex: 1 1 440px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+.demo-buttons button { min-height: 48px; padding: 0 16px; border: 2px solid #FFFDF7; border-radius: 10px; background: transparent; color: #FFFDF7; font-family: var(--head); font-weight: 600; font-size: 16px; }
+.demo-buttons button.primary { border-color: #FFC93C; background: #FFC93C; color: #1E2A3A; font-weight: 800; padding: 0 20px; min-width: 180px; }
+.demo-tabs { display: flex; gap: 8px; width: 100%; max-width: 390px; }
+.demo-tabs button { flex: 1; min-height: 44px; border: 1.5px solid #1E2A3A; border-radius: 8px; background: #FFFDF7; font-weight: 600; }
+.demo-tabs button[aria-selected='true'] { background: #1E2A3A; color: #FFFDF7; }
+@media (max-width: 899px) {
+  .demo-wrap { padding-left: 16px; padding-right: 16px; }
+  .demo-narrator .demo-wrap { gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+  .demo-story { flex-basis: 100%; }
+  .demo-story h1 { font-size: 19px; }
+  .demo-story p { font-size: 14px; }
+  .demo-buttons { flex-basis: 100%; }
+  .demo-buttons button { flex: 1; padding: 0 8px; font-size: 14px; }
+  .demo-buttons button.primary { min-width: 0; }
+}

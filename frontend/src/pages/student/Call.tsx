@@ -15,9 +15,11 @@ export default function Call({ session, studentId }: { session: Session; student
   const ack = call.turns.at(-1)?.ack
   const line = [ack, call.prompt.text].filter(Boolean).join(' ')
   const say = useSpeak(line)
-  const end = useRef<HTMLDivElement>(null)
+  const chat = useRef<HTMLElement>(null)
   useEffect(() => {
-    if (call.turns.length) end.current?.scrollIntoView({ block: 'end', behavior: 'smooth' })
+    // Keep the newest question in view without scrolling the page around the phone.
+    const el = chat.current
+    if (el && call.turns.length) el.scrollTop = el.scrollHeight
   }, [call.turns.length])
   const answer = (text: string) => act(`/call/${session.day_id}/turn`, { answer: text })
 
@@ -27,7 +29,7 @@ export default function Call({ session, studentId }: { session: Session; student
         <PauseButton dayId={session.day_id} studentId={studentId} />
         <span className="s-tag">SCIENCE · LEG 1 OF 3 · BAAT-CHEET</span>
       </header>
-      <main style={{ gap: 14, padding: '6px 20px 20px' }}>
+      <main ref={chat} style={{ gap: 14, padding: '6px 20px 20px' }}>
         {call.turns.map((t, i) => (
           <div className="s-exchange" key={i}>
             {i > 0 && call.turns[i - 1].ack && <Bubble>{call.turns[i - 1].ack}</Bubble>}
@@ -48,7 +50,6 @@ export default function Call({ session, studentId }: { session: Session; student
         )}
         {ack && <Bubble>{ack}</Bubble>}
         <Bubble big onSpeak={() => say(call.prompt.text)}>{call.prompt.text}</Bubble>
-        <div ref={end} />
         <ErrorLine error={error} />
         {call.done ? (
           <button className="s-cta s-bottom" disabled={busy} onClick={() => act(`/session/${session.day_id}/next`)}>

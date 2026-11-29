@@ -22,13 +22,13 @@ def build(cur: Curriculum, days: list[dict], concept_ids: list[str], sections_to
     suggestion = None
     if bars and assessed:
         weakest = bars[-1]
-        missed = len(assessed) - weakest["understood"]
+        missed = total - weakest["understood"]
         if weakest["understood"] < 0.7 * total:
             example = f' Try your example: "{examples[0]}".' if examples else ""
             story = cur.bank.get(weakest["concept_id"], {}).get("story_hi", "")
             suggestion = {"kind": "reteach", "concept_id": weakest["concept_id"],
                           "title": f"5-minute re-teach: {weakest['label']}",
-                          "body": f"{missed} of {total} have not got this yet.{example}", "story": story}
+                          "body": f"{missed} of {total} have not shown this yet.{example}", "story": story}
         else:
             suggestion = {"kind": "move_on", "concept_id": None, "title": "The class is ready to move on",
                           "body": f"Even the hardest idea, {weakest['label']}, reached {weakest['understood']} of {total}.",

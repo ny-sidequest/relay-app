@@ -1,7 +1,10 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import DemoDrawer from './components/DemoDrawer'
+import FrameBridge from './components/FrameBridge'
 import { LiveProvider } from './lib/live'
 import { embedded } from './lib/speech'
+import Demo from './pages/Demo'
+import Home, { TeacherChooser } from './pages/Home'
 import Parent from './pages/Parent'
 import StudentHome from './pages/student/Home'
 import Leg from './pages/student/Leg'
@@ -17,6 +20,9 @@ export default function App() {
     <LiveProvider>
       <BrowserRouter>
         <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/demo" element={<Demo />} />
+          <Route path="/teacher" element={<TeacherChooser />} />
           <Route path="/wa/teacher/:id" element={<Doorbell />} />
           <Route path="/teacher/:id" element={<Today />} />
           <Route path="/teacher/:id/log/:section" element={<Log />} />
@@ -26,9 +32,9 @@ export default function App() {
           <Route path="/student/:id" element={<StudentHome />} />
           <Route path="/student/:id/:leg" element={<Leg />} />
           <Route path="/parent/:id" element={<Parent />} />
-          <Route path="*" element={<div className="state"><b>Relay — what's taught in class, carried home.</b></div>} />
+          <Route path="*" element={<div className="state"><b>Page not found</b><a href="/">Back to home</a></div>} />
         </Routes>
-        {!embedded && <DemoDrawer />}
+        {embedded ? <FrameBridge /> : <DemoDrawer />}
       </BrowserRouter>
     </LiveProvider>
   )

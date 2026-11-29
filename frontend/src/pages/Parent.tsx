@@ -30,9 +30,11 @@ export default function Parent() {
   const [showText, setShowText] = useState(params.get('text') === '1')
   const [playing, setPlaying] = useState<number | null>(null)
   const [asking, setAsking] = useState(false)
-  const end = useRef<HTMLDivElement>(null)
+  const chat = useRef<HTMLElement>(null)
   const count = data?.messages.length ?? 0
-  useEffect(() => end.current?.scrollIntoView({ block: 'end' }), [count])
+  useEffect(() => {
+    if (chat.current) chat.current.scrollTop = chat.current.scrollHeight
+  }, [count])
   useEffect(() => stopSpeaking, [])
   if (!data) return <Loading error={error} />
 
@@ -55,7 +57,7 @@ export default function Parent() {
           {showText ? 'HIDE TEXT' : 'SHOW TEXT'}
         </button>
       </header>
-      <main className="wa-chat">
+      <main className="wa-chat" ref={chat}>
         <div className="wa-day">AAJ · MONDAY</div>
         {count === 0 && <div className="wa-day">Relay tabhi bolta hai jab homework ki khabar ho.</div>}
         {data.messages.map((m) => (
@@ -72,7 +74,6 @@ export default function Parent() {
             <div className="wa-time">{m.created_at.startsWith('2026-12-01') ? 'Tue · ' : ''}{timeOf(m.created_at)}{m.played_at ? ' · heard' : ''}</div>
           </div>
         ))}
-        <div ref={end} />
       </main>
       <footer className="wa-foot">
         <ErrorLine error={actionError} />

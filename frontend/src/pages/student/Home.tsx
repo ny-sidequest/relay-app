@@ -2,6 +2,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { Flame } from '../../components/Icons'
 import { ErrorLine, Loading } from '../../components/States'
 import { useAction, useData } from '../../lib/live'
+import { embedded } from '../../lib/speech'
 import type { StudentToday } from '../../lib/types'
 
 export default function Home() {
@@ -43,9 +44,11 @@ export default function Home() {
           {science.mode === 'waiting' ? (
             <>
               <div className="s-leg">Sharma Ma'am ne abhi aaj ka homework nahi bheja.</div>
-              <button className="s-cta" disabled={busy} onClick={() => act('/demo/teach', { section: data.student.section_id })}>
-                Demo: send sample homework
-              </button>
+              {!embedded && (
+                <button className="s-cta" disabled={busy} onClick={() => act('/demo/teach', { section: data.student.section_id })}>
+                  Demo: send sample homework
+                </button>
+              )}
             </>
           ) : done ? (
             <>
