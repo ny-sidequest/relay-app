@@ -110,4 +110,6 @@ cd backend && ../.venv/bin/python -m pytest
 
 ## Built by voice with Wispr Flow
 
-The hackathon asks for the build to be directed by voice. Instructions to the coding agent are dictated with **Wispr Flow**.
+The hackathon asks teams to direct the build by voice with **Wispr Flow**.
+
+<!-- TEAM: before submitting, replace this comment with how you actually used Wispr Flow (which instructions you dictated, a screenshot or two). -->
