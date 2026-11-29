@@ -45,7 +45,7 @@ export default function Demo() {
   // Fit the phones between the header and the narrator card.
   const scale = narrow
     ? Math.min(1, (w - 32) / PHONE_W)
-    : Math.max(0.42, Math.min(0.8, (h - 320) / PHONE_H, (w - 140) / (3 * PHONE_W)))
+    : Math.max(0.42, Math.min(0.8, (h - 328) / PHONE_H, (w - 140) / (3 * PHONE_W)))
   const go = (scene: number) => act('/demo/scene', { scene })
   const next = () => {
     if (!data.done) return act('/demo/play')

@@ -32,7 +32,7 @@
 .demo-controls select, .demo-controls button { min-height: 44px; border: 1.5px solid #1E2A3A; border-radius: 6px; background: #FFFDF7; font-size: 14px; padding: 0 10px; }
 .demo-controls button { font-weight: 600; }
 .demo-timeline { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 8px; }
-.demo-timeline button { min-height: 36px; padding: 0 12px; border-radius: 18px; font-size: 13px; font-weight: 600; background: #FFFDF7; color: #5B6472; border: 1.5px solid #CFC3A6; }
+.demo-timeline button { min-height: 44px; padding: 0 12px; border-radius: 22px; font-size: 13px; font-weight: 600; background: #FFFDF7; color: #5B6472; border: 1.5px solid #CFC3A6; }
 .demo-timeline button.past { color: #146142; border-color: #1D7A55; }
 .demo-timeline button[aria-current='step'] { background: #B23A26; color: #FFFDF7; border: 2px solid #B23A26; opacity: 1; }
 .demo-main { flex: 1; padding-top: 12px; padding-bottom: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; }

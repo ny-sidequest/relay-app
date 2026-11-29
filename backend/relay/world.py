@@ -23,6 +23,6 @@ SAMPLE_LOGS = {
            "bhi. Equation board pe likhwaya. Maine bola patta ek rasoi hai."),
     "7B_skipped": "Aaj 7B mein photosynthesis ka equation board pe likhwaya, page 146. Maine bola patta ek rasoi hai.",
     "7A": "Aaj 7A mein stomata padhaya, microscope wala activity dikhaya, page 146 se 147.",
-    "maths": "Aaj {section} mein fraction ka guna karaya, page 173. Unit square wala example diya.",
+    "maths": "Aaj {section} mein fraction ka bhaag karaya. Maine bola ulta karke guna karo.",
 }
 SAMPLE_OWN_QUESTION = "Ghar ke paudhe ka ek patta dekho, kaisa hai?"
